@@ -1,7 +1,9 @@
+[![Klipd DAO illustrated white paper](docs/art/banner.png)](https://lohanmangaka.github.io/klipd-dao/)
+
 # Klipd DAO
 
 **A permissionless market for short-form video rewards on Base**<br>
-Lohan Mangaka · White paper v0.1 · 11 December 2026
+Lohan Mangaka · Illustrated white paper v0.2 · 11 December 2026
 
 [Read online](https://lohanmangaka.github.io/klipd-dao/) · [Download the PDF](https://lohanmangaka.github.io/klipd-dao/Klipd-DAO-Whitepaper.pdf) · [Read the Markdown](WHITEPAPER.md)
 
@@ -34,8 +36,20 @@ The model covers 25,000 fixed rounds and 25,000 pools using seed 8453. It checks
 
 Issues and pull requests are welcome. Please identify the section, describe the failure or improvement, and include a small reproducible example where possible. Use synthetic data. Keep account credentials, personal analytics and private campaign material out of public issues.
 
-The canonical paper is [WHITEPAPER.md](WHITEPAPER.md). To regenerate the HTML and PDF in `docs/`, install the dependencies in [tools/requirements.txt](tools/requirements.txt) and run `python3 tools/publish.py` on Linux with DejaVu Sans and DejaVu Serif installed.
+## Rebuild the illustrated edition
+
+[WHITEPAPER.md](WHITEPAPER.md) supplies the text for the reader and PDF. [tools/figures.py](tools/figures.py) generates the vector artwork. Use Python 3.10 or newer and Node.js with npm. Run these commands at the root of the repository in a Python virtual environment.
+
+```sh
+python3 -m pip install -r tools/requirements.txt
+npm install --no-save --no-package-lock playwright@1.62.1
+npx playwright install chromium
+python3 tools/figures.py
+python3 tools/publish.py
+```
+
+The renderer checks that all nine chapters fit their pages. It also exports the cover preview and embeds links and bookmarks in the ten-page PDF.
 
 ## License
 
-Copyright © 2026 Lohan Mangaka. The paper, specification and code are available under the [MIT License](LICENSE).
+Copyright © 2026 Lohan Mangaka. The paper, specification and code are available under the [MIT License](LICENSE). The [Klipd](https://klipd.fun/) brand mark identifies the project. Inter is distributed under the [SIL Open Font License](docs/art/Inter-LICENSE.txt).

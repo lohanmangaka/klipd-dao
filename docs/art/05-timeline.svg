@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 281" width="760" height="281" role="img" aria-label="Delivery resolves by day nine. A separate performance process ends by day forty-two." font-family="Inter, Arial, sans-serif">
+<title>Delivery resolves by day nine. A separate performance process ends by day forty-two.</title>
+<rect x="0" y="0" width="760" height="281" rx="16" fill="#080e0b" stroke="none"/>
+<text x="29" y="73" fill="#f5fcf7" font-size="20" font-weight="640" text-anchor="start" letter-spacing="0">Delivery</text>
+<rect x="201" y="46" width="166" height="39" rx="5" fill="#153422" stroke="none"/>
+<text x="284.0" y="72" fill="#a7ffbd" font-size="17" font-weight="540" text-anchor="middle" letter-spacing="0">Objections</text>
+<rect x="371" y="46" width="331" height="39" rx="5" fill="#203e2b" stroke="none"/>
+<text x="536.5" y="72" fill="#a7ffbd" font-size="17" font-weight="540" text-anchor="middle" letter-spacing="0">Review + appeal</text>
+<path d="M201 97H706" fill="none" stroke="#30d158" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="201" cy="97" r="5" fill="#080e0b" stroke="#a7ffbd" stroke-width="2.5"/>
+<text x="201" y="129" fill="#f5fcf7" font-size="17" font-weight="550" text-anchor="middle" letter-spacing="0">Day 0</text>
+<circle cx="371" cy="97" r="5" fill="#080e0b" stroke="#a7ffbd" stroke-width="2.5"/>
+<text x="371" y="129" fill="#f5fcf7" font-size="17" font-weight="550" text-anchor="middle" letter-spacing="0">Day 3</text>
+<circle cx="706" cy="97" r="5" fill="#080e0b" stroke="#a7ffbd" stroke-width="2.5"/>
+<text x="706" y="129" fill="#f5fcf7" font-size="17" font-weight="550" text-anchor="middle" letter-spacing="0">Day 9</text>
+<text x="29" y="196" fill="#f5fcf7" font-size="20" font-weight="640" text-anchor="start" letter-spacing="0">Performance</text>
+<rect x="201" y="169" width="125" height="39" rx="5" fill="#153422" stroke="none"/>
+<text x="263.5" y="195" fill="#a7ffbd" font-size="17" font-weight="540" text-anchor="middle" letter-spacing="0">Report</text>
+<rect x="330" y="169" width="125" height="39" rx="5" fill="#153422" stroke="none"/>
+<text x="392.5" y="195" fill="#a7ffbd" font-size="17" font-weight="540" text-anchor="middle" letter-spacing="0">Objections</text>
+<rect x="459" y="169" width="243" height="39" rx="5" fill="#203e2b" stroke="none"/>
+<text x="580.5" y="195" fill="#a7ffbd" font-size="17" font-weight="540" text-anchor="middle" letter-spacing="0">Review + appeal</text>
+<path d="M201 220H706" fill="none" stroke="#30d158" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="201" cy="220" r="5" fill="#080e0b" stroke="#a7ffbd" stroke-width="2.5"/>
+<text x="201" y="252" fill="#f5fcf7" font-size="17" font-weight="550" text-anchor="middle" letter-spacing="0">Day 30</text>
+<circle cx="330" cy="220" r="5" fill="#080e0b" stroke="#a7ffbd" stroke-width="2.5"/>
+<text x="330" y="252" fill="#f5fcf7" font-size="17" font-weight="550" text-anchor="middle" letter-spacing="0">Day 33</text>
+<circle cx="459" cy="220" r="5" fill="#080e0b" stroke="#a7ffbd" stroke-width="2.5"/>
+<text x="459" y="252" fill="#f5fcf7" font-size="17" font-weight="550" text-anchor="middle" letter-spacing="0">Day 36</text>
+<circle cx="706" cy="220" r="5" fill="#080e0b" stroke="#a7ffbd" stroke-width="2.5"/>
+<text x="706" y="252" fill="#f5fcf7" font-size="17" font-weight="550" text-anchor="middle" letter-spacing="0">Day 42</text>
+<path d="M28 149H731" fill="none" stroke="#34473b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

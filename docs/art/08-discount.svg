@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 265" width="760" height="265" role="img" aria-label="The sponsor can burn 1,160 KLIPD for a 116 USDC discount or let it expire." font-family="Inter, Arial, sans-serif">
+<title>The sponsor can burn 1,160 KLIPD for a 116 USDC discount or let it expire.</title>
+<rect x="0" y="0" width="760" height="265" rx="16" fill="#080e0b" stroke="none"/>
+<text x="33" y="44" fill="#f5fcf7" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">348 USDC gross fee</text>
+<rect x="33" y="71" width="460" height="47" rx="7" fill="#30d158" stroke="none"/>
+<rect x="499" y="71" width="228" height="47" rx="7" fill="#a7ffbd" stroke="none"/>
+<text x="263" y="102" fill="#080e0b" font-size="20" font-weight="650" text-anchor="middle" letter-spacing="0">232 to the protocol</text>
+<text x="613" y="102" fill="#080e0b" font-size="20" font-weight="650" text-anchor="middle" letter-spacing="0">116 held</text>
+<path d="M613 118V137Q613 149 601 149H221Q209 149 209 161V176M613 137V176" fill="none" stroke="#a7ffbd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M203 169l6 7 6 -7" fill="none" stroke="#a7ffbd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="209" y="204" fill="#a7bbb1" font-size="19" font-weight="520" text-anchor="middle" letter-spacing="0">Burn 1,160 KLIPD</text>
+<text x="209" y="233" fill="#f5fcf7" font-size="21" font-weight="650" text-anchor="middle" letter-spacing="0">Sponsor recovers 116</text>
+<path d="M607 169l6 7 6 -7" fill="none" stroke="#a7ffbd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="613" y="204" fill="#a7bbb1" font-size="19" font-weight="520" text-anchor="middle" letter-spacing="0">Skip the burn</text>
+<text x="613" y="233" fill="#f5fcf7" font-size="21" font-weight="650" text-anchor="middle" letter-spacing="0">Protocol keeps 116</text>
+<text x="411" y="220" fill="#30d158" font-size="15" font-weight="700" text-anchor="middle" letter-spacing="1">OR</text>
+</svg>

@@ -4,93 +4,244 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Klipd DAO — White paper by Lohan Mangaka</title>
 <meta name="author" content="Lohan Mangaka">
-<meta name="description" content="A permissionless market for short-form video rewards on Base. Read the proposal for USDC campaign vaults, evidence, agency margins and governance.">
-<meta name="theme-color" content="#101d34">
+<meta name="description" content="A permissionless market for short-form video rewards on Base. An illustrated proposal for USDC campaign vaults, verification, agency margins and governance.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Klipd DAO — White paper">
+<meta property="og:description" content="A permissionless market for short-form video rewards on Base. An illustrated proposal by Lohan Mangaka.">
+<meta property="og:image" content="https://lohanmangaka.github.io/klipd-dao/art/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="art/klipd.svg" type="image/svg+xml">
+<link rel="preload" href="art/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="paper.css">
-</head><body>
+<script src="reader.js" defer></script></head><body>
 <a class="skip" href="#s01">Skip to paper</a>
 <header id="top">
-<div class="wrap bar"><a class="brand" href="#top"><i aria-hidden="true"></i>Klipd DAO</a>
-<div><a href="https://github.com/lohanmangaka/klipd-dao">GitHub ↗</a><a class="button" href="Klipd-DAO-Whitepaper.pdf" download>Download PDF ↓</a></div></div>
-<div class="wrap cover">
-<div><div class="label">White paper v0.1 &nbsp; / &nbsp; Protocol proposal</div>
-<h1>Klipd DAO</h1><p>A permissionless market for short-form video rewards on Base</p>
-<div class="by"><b>Lohan Mangaka</b> &nbsp; · &nbsp; 11 December 2026</div></div>
-<div class="film" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="wrap bar"><a class="brand" href="https://klipd.fun/"><img src="art/klipd.svg" width="34" height="34" alt="">Klipd</a>
+<div class="utilities"><a href="https://github.com/lohanmangaka/klipd-dao">GitHub ↗</a><a class="download" href="Klipd-DAO-Whitepaper.pdf" download>Download PDF <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v10M5 8l4 4 4-4M2 12v4h14v-4"/></svg></a></div>
+<div class="print-only">Protocol proposal &nbsp; / &nbsp; v0.2</div></div>
+<div class="wrap hero">
+<div class="intro"><div class="eyebrow">White paper <i></i> v0.2</div>
+<h1>Klipd <em>DAO</em></h1><p>A permissionless market for <span>short-form</span> video rewards on Base</p>
+<div class="by"><strong>Lohan Mangaka</strong><span>11 December 2026</span></div>
+<a class="begin" href="#s01">Read the paper <span>↓</span></a></div>
+<img class="cover" src="art/cover.svg" alt="" width="760" height="520">
+<div class="imprint"><b>klipd.fun</b><span>Base &nbsp; / &nbsp; Native USDC</span></div>
 </div></header>
 <div class="wrap reading">
-<aside><nav aria-label="Table of contents"><div class="label">Contents</div>
-<a href="#s01"><small>01</small>The value of a funded promise</a><a href="#s02"><small>02</small>Funding a campaign</a><a href="#s03"><small>03</small>Paying for delivery and results</a><a href="#s04"><small>04</small>What counts as evidence</a><a href="#s05"><small>05</small>Resolving a disagreement</a><a href="#s06"><small>06</small>Campaign arbitrage and agencies</a><a href="#s07"><small>07</small>Following every USDC</a><a href="#s08"><small>08</small>Why a sponsor might use KLIPD</a><a href="#s09"><small>09</small>Governance and scale</a>
+<aside><nav aria-label="Table of contents"><div class="eyebrow">Contents</div>
+<a href="#s01"><small>01</small>A funded promise</a><a href="#s02"><small>02</small>Funding a campaign</a><a href="#s03"><small>03</small>Paying for delivery and results</a><a href="#s04"><small>04</small>What counts as evidence</a><a href="#s05"><small>05</small>Resolving a disagreement</a><a href="#s06"><small>06</small>Campaign arbitrage and agencies</a><a href="#s07"><small>07</small>Following every USDC</a><a href="#s08"><small>08</small>Why a sponsor might use KLIPD</a><a href="#s09"><small>09</small>Governance and scale</a>
 <a class="extra" href="https://github.com/lohanmangaka/klipd-dao/blob/main/Klipd_Protocol_Base.md">Technical specification ↗</a>
 </nav></aside>
-<main><section id="s01"><h2><span>01</span>The value of a funded promise</h2><p>A creator spends an afternoon cutting a video for a campaign that pays 1 USDC per thousand views. By the time the clip qualifies, other creators have exhausted the budget. The rate was public. The creator’s share of the budget was never reserved.</p>
+<main><section id="s01" class="sheet">
+<div class="running"><b><img src="art/klipd.svg" width="34" height="34" alt="">Klipd DAO</b><span>White paper &nbsp; / &nbsp; v0.2</span></div>
+<div class="story"><div class="kicker"><span>01</span>Overview</div>
+<h2>A funded promise</h2><p>A creator spends an afternoon cutting a video for a campaign that pays 1 USDC per thousand views. By the time the clip qualifies, other creators have exhausted the budget. The rate was public. The creator’s share of the budget was never reserved.</p>
 <p>Klipd proposes a way to reserve that share before doing the work. A sponsor deposits USDC into a contract on Base. A creator reserves a funded slot, publishes an edit and earns a delivery payment. A second payment depends on a result measured under rules both parties can inspect in advance.</p>
 <blockquote>
 <p>A creator should be able to verify the maximum available reward, the evidence required and the last possible objection date before publishing a clip.</p>
 </blockquote>
-<h3>What the contract can guarantee</h3>
+<figure><figcaption><span>Fig. 01</span> How the vault moves funds</figcaption>
+<button class="expand" aria-label="Enlarge figure 01. Sponsor deposits into the vault, which pays the creator and refunds the balance."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 273"  role="img" aria-label="Sponsor deposits into the vault, which pays the creator and refunds the balance." font-family="Inter, Arial, sans-serif">
+<title>Sponsor deposits into the vault, which pays the creator and refunds the balance.</title>
+<rect x="0" y="0" width="760" height="273" rx="16" fill="#080e0b" stroke="none"/>
+<path d="M189 89H312m-8 -6 8 6-8 6" fill="none" stroke="#30d158" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="252" y="74" fill="#a7ffbd" font-size="16" font-weight="550" text-anchor="middle" letter-spacing="0">Deposit</text>
+<circle cx="125" cy="89" r="45" fill="#153422" stroke="#35704b" stroke-width="1.4"/>
+<g transform="translate(125 89)"><path d="M-22 -11l22 -11 22 11v4h-44zM-16 -2v15m11 -15v15m10 -15v15m11 -15v15M-21 20h42" fill="none" stroke="#a7ffbd" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="125" y="167" fill="#f5fcf7" font-size="24" font-weight="650" text-anchor="middle" letter-spacing="0">Sponsor</text>
+<text x="125" y="193" fill="#a7bbb1" font-size="17" font-weight="450" text-anchor="middle" letter-spacing="0">Funds the round</text>
+<path d="M444 89H567m-8 -6 8 6-8 6" fill="none" stroke="#30d158" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="507" y="74" fill="#a7ffbd" font-size="16" font-weight="550" text-anchor="middle" letter-spacing="0">Settlement</text>
+<circle cx="380" cy="89" r="45" fill="#30d158" stroke="#a7ffbd" stroke-width="1.4"/>
+<g transform="translate(380 89)"><path d="M-22 -19h44v38h-44zM-18 24v-5m36 5v-5M15 -7v14M-6 -9a9 9 0 1 0 .01 0M-6 0v-5m0 5 4 3m-4 -3-4 3" fill="none" stroke="#080e0b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="380" y="167" fill="#f5fcf7" font-size="24" font-weight="650" text-anchor="middle" letter-spacing="0">Vault</text>
+<text x="380" y="193" fill="#a7bbb1" font-size="17" font-weight="450" text-anchor="middle" letter-spacing="0">Reserves USDC</text>
+<circle cx="635" cy="89" r="45" fill="#153422" stroke="#35704b" stroke-width="1.4"/>
+<g transform="translate(635 89)"><path d="M0 -22a10 10 0 1 0 .01 0M-20 20v-3q0 -13 20 -13t20 13v3Z" fill="none" stroke="#a7ffbd" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="635" y="167" fill="#f5fcf7" font-size="24" font-weight="650" text-anchor="middle" letter-spacing="0">Creator</text>
+<text x="635" y="193" fill="#a7bbb1" font-size="17" font-weight="450" text-anchor="middle" letter-spacing="0">Collects reward</text>
+<path d="M380 208V238H125v-29m-5 7 5 -7 5 7" fill="none" stroke="#a7bbb1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="396" y="244" fill="#a7bbb1" font-size="17" font-weight="520" text-anchor="start" letter-spacing="0">Unused funds return to sponsor</text>
+</svg></button></figure><h3>What the contract can guarantee</h3>
 <p>A vault can keep the sponsor from withdrawing committed funds. It can also prevent a creator from collecting twice. It cannot tell whether the person behind a video view was genuinely interested. That distinction shapes the design. Each campaign specifies how it measures a result and who can contest it.</p>
-<h3>What this paper proposes</h3>
+<h3>Scope of the proposal</h3>
 <p>Klipd combines independent campaign vaults, a market for verification work and limited token governance. The paper follows one campaign from funding to settlement, including what happens when a report never arrives. It describes a design under review. The contracts, social integrations and token have not been deployed as part of this publication.</p>
-</section><section id="s02"><h2><span>02</span>Funding a campaign</h2><p>A campaign consists of one or more funded rounds. Each round has its own vault with a fixed budget, admission period, evidence policy, payment formula and fee schedule. A sponsor adds capacity by opening another round. Existing creators keep the terms they accepted.</p>
-<h3>Two ways to allocate a budget</h3>
+</div>
+<div class="folio"><span>Lohan Mangaka &nbsp; / &nbsp; 11 December 2026</span><b>01 &nbsp; / &nbsp; 09</b></div>
+</section><section id="s02" class="sheet">
+<div class="running"><b><img src="art/klipd.svg" width="34" height="34" alt="">Klipd DAO</b><span>White paper &nbsp; / &nbsp; v0.2</span></div>
+<div class="story"><div class="kicker"><span>02</span>Campaigns</div>
+<h2>Funding a campaign</h2><p>A campaign consists of one or more funded rounds. Each round has its own vault with a fixed budget, admission period, evidence policy, payment formula and fee schedule. A sponsor adds capacity by opening another round. Existing creators keep the terms they accepted.</p>
+<figure><figcaption><span>Fig. 02</span> A 100-place campaign</figcaption>
+<button class="expand" aria-label="Enlarge figure 02. One hundred funded places, with ninety registered and ten unfilled."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 278"  role="img" aria-label="One hundred funded places, with ninety registered and ten unfilled." font-family="Inter, Arial, sans-serif">
+<title>One hundred funded places, with ninety registered and ten unfilled.</title>
+<rect x="0" y="0" width="760" height="278" rx="16" fill="#080e0b" stroke="none"/>
+<rect x="34" y="27" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="57" y="27" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="80" y="27" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="103" y="27" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="126" y="27" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="149" y="27" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="172" y="27" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="195" y="27" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="218" y="27" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="241" y="27" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="34" y="50" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="57" y="50" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="80" y="50" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="103" y="50" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="126" y="50" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="149" y="50" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="172" y="50" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="195" y="50" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="218" y="50" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="241" y="50" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="34" y="73" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="57" y="73" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="80" y="73" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="103" y="73" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="126" y="73" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="149" y="73" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="172" y="73" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="195" y="73" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="218" y="73" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="241" y="73" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="34" y="96" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="57" y="96" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="80" y="96" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="103" y="96" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="126" y="96" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="149" y="96" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="172" y="96" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="195" y="96" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="218" y="96" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="241" y="96" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="34" y="119" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="57" y="119" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="80" y="119" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="103" y="119" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="126" y="119" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="149" y="119" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="172" y="119" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="195" y="119" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="218" y="119" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="241" y="119" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="34" y="142" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="57" y="142" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="80" y="142" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="103" y="142" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="126" y="142" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="149" y="142" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="172" y="142" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="195" y="142" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="218" y="142" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="241" y="142" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="34" y="165" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="57" y="165" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="80" y="165" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="103" y="165" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="126" y="165" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="149" y="165" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="172" y="165" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="195" y="165" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="218" y="165" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="241" y="165" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="34" y="188" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="57" y="188" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="80" y="188" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="103" y="188" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="126" y="188" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="149" y="188" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="172" y="188" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="195" y="188" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="218" y="188" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="241" y="188" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="34" y="211" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="57" y="211" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="80" y="211" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="103" y="211" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="126" y="211" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="149" y="211" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="172" y="211" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="195" y="211" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="218" y="211" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="241" y="211" width="17" height="17" rx="4" fill="#30d158" stroke="none"/>
+<rect x="34" y="234" width="17" height="17" rx="4" fill="#153422" stroke="#448459"/>
+<rect x="57" y="234" width="17" height="17" rx="4" fill="#153422" stroke="#448459"/>
+<rect x="80" y="234" width="17" height="17" rx="4" fill="#153422" stroke="#448459"/>
+<rect x="103" y="234" width="17" height="17" rx="4" fill="#153422" stroke="#448459"/>
+<rect x="126" y="234" width="17" height="17" rx="4" fill="#153422" stroke="#448459"/>
+<rect x="149" y="234" width="17" height="17" rx="4" fill="#153422" stroke="#448459"/>
+<rect x="172" y="234" width="17" height="17" rx="4" fill="#153422" stroke="#448459"/>
+<rect x="195" y="234" width="17" height="17" rx="4" fill="#153422" stroke="#448459"/>
+<rect x="218" y="234" width="17" height="17" rx="4" fill="#153422" stroke="#448459"/>
+<rect x="241" y="234" width="17" height="17" rx="4" fill="#153422" stroke="#448459"/>
+<text x="310" y="58" fill="#f5fcf7" font-size="30" font-weight="660" text-anchor="start" letter-spacing="0">100 funded places</text>
+<text x="310" y="90" fill="#a7bbb1" font-size="19" font-weight="500" text-anchor="start" letter-spacing="0">100 USDC reserved per place</text>
+<path d="M310 111H718" fill="none" stroke="#34473b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="310" y="155" fill="#a7ffbd" font-size="35" font-weight="670" text-anchor="start" letter-spacing="0">10,000 USDC</text>
+<text x="310" y="181" fill="#a7bbb1" font-size="18" font-weight="500" text-anchor="start" letter-spacing="0">Maximum reward budget</text>
+<rect x="310" y="218" width="15" height="15" rx="3" fill="#30d158" stroke="none"/>
+<text x="337" y="232" fill="#f5fcf7" font-size="18" font-weight="500" text-anchor="start" letter-spacing="0">90 registered</text>
+<rect x="520" y="218" width="15" height="15" rx="3" fill="#153422" stroke="#448459"/>
+<text x="547" y="232" fill="#f5fcf7" font-size="18" font-weight="500" text-anchor="start" letter-spacing="0">10 unfilled</text>
+</svg></button></figure><h3>Two ways to allocate a budget</h3>
 <p><strong>Reserved awards.</strong> A sponsor funds 100 places at up to 100 USDC each. The vault sets aside 10,000 USDC for rewards. Every accepted place has enough backing even if all 100 creators reach the maximum.</p>
 <p><strong>Prize pool.</strong> A sponsor deposits a fixed prize and specifies a measure of performance. After all entries resolve, a creator with 8% of the qualifying weight earns 8% of the pool, subject to rounding. A single qualifying entrant could win the entire prize. Creators accept a variable rate in exchange for broader participation.</p>
 <h3>Who gets a place</h3>
-<p>Anyone can open a campaign. Open rounds can accept completed posts in transaction order or offer reservations before production. A short reservation can require a refundable bond. If the creator misses the publication deadline, anyone can release the place and apply the posted expiry terms.</p>
+<p>Anyone can launch a campaign. Open rounds can accept completed posts in transaction order or offer reservations before production. A short reservation can require a refundable bond. If the creator misses the publication deadline, anyone can release the place and apply the posted expiry terms.</p>
 <p>A sponsor can also issue invitations. Applications and limits must be visible before entry. An account limit can slow repeat submissions, but one person may control several accounts.</p>
 <blockquote>
 <p>A signed invitation alone does not reserve money. The creator checks the vault for a confirmed booking or registration.</p>
 </blockquote>
-</section><section id="s03"><h2><span>03</span>Paying for delivery and results</h2><p>Consider a reserved award with 20 USDC for a qualifying edit, plus 1 USDC per thousand qualifying views up to another 80 USDC. The contract calculates the two payments separately. The delivery payment becomes final after the applicable review window.</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>Result at the measurement deadline</th>
-<th style="text-align:right">Delivery</th>
-<th style="text-align:right">Bonus</th>
-<th style="text-align:right">Total USDC</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Delivery rejected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">0</td>
-</tr>
-<tr>
-<td>Valid edit, no valid report</td>
-<td style="text-align:right">20</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">20</td>
-</tr>
-<tr>
-<td>9,000 qualifying views</td>
-<td style="text-align:right">20</td>
-<td style="text-align:right">9</td>
-<td style="text-align:right">29</td>
-</tr>
-<tr>
-<td>60,000 qualifying views</td>
-<td style="text-align:right">20</td>
-<td style="text-align:right">60</td>
-<td style="text-align:right">80</td>
-</tr>
-<tr>
-<td>150,000 qualifying views</td>
-<td style="text-align:right">20</td>
-<td style="text-align:right">80</td>
-<td style="text-align:right">100</td>
-</tr>
-</tbody>
-</table></div>
+</div>
+<div class="folio"><span>Lohan Mangaka &nbsp; / &nbsp; 11 December 2026</span><b>02 &nbsp; / &nbsp; 09</b></div>
+</section><section id="s03" class="sheet">
+<div class="running"><b><img src="art/klipd.svg" width="34" height="34" alt="">Klipd DAO</b><span>White paper &nbsp; / &nbsp; v0.2</span></div>
+<div class="story"><div class="kicker"><span>03</span>Rewards</div>
+<h2>Paying for delivery and results</h2><p>Consider a reserved award with 20 USDC for a qualifying edit, plus 1 USDC per thousand qualifying views up to another 80 USDC. The contract calculates the two payments separately. The delivery payment becomes final after the applicable review window.</p>
+<figure><figcaption><span>Fig. 03</span> Earnings after delivery</figcaption>
+<button class="expand" aria-label="Enlarge figure 03. For an accepted edit, the reward rises from 20 to 100 USDC at 80,000 views and stays flat."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290"  role="img" aria-label="For an accepted edit, the reward rises from 20 to 100 USDC at 80,000 views and stays flat." font-family="Inter, Arial, sans-serif">
+<title>For an accepted edit, the reward rises from 20 to 100 USDC at 80,000 views and stays flat.</title>
+<rect x="0" y="0" width="760" height="290" rx="16" fill="#080e0b" stroke="none"/>
+<defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#30d158" stop-opacity=".42"/><stop offset="1" stop-color="#30d158" stop-opacity=".03"/></linearGradient></defs>
+<text x="28" y="29" fill="#a7bbb1" font-size="18" font-weight="500" text-anchor="start" letter-spacing="0">Reward  /  USDC</text>
+<text x="730" y="37" fill="#a7bbb1" font-size="18" font-weight="500" text-anchor="end" letter-spacing="0">Qualifying views</text>
+<path d="M85 76H710" fill="none" stroke="#34473b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="68" y="82" fill="#a7bbb1" font-size="17" font-weight="500" text-anchor="end" letter-spacing="0">100</text>
+<path d="M85 140H710" fill="none" stroke="#34473b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="68" y="146" fill="#a7bbb1" font-size="17" font-weight="500" text-anchor="end" letter-spacing="0">60</text>
+<path d="M85 204H710" fill="none" stroke="#34473b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="68" y="210" fill="#a7bbb1" font-size="17" font-weight="500" text-anchor="end" letter-spacing="0">20</text>
+<path d="M85 236H710" fill="none" stroke="#34473b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="68" y="242" fill="#a7bbb1" font-size="17" font-weight="500" text-anchor="end" letter-spacing="0">0</text>
+<text x="85.0" y="264" fill="#f5fcf7" font-size="17" font-weight="500" text-anchor="middle" letter-spacing="0">0</text>
+<text x="210.0" y="264" fill="#f5fcf7" font-size="17" font-weight="500" text-anchor="middle" letter-spacing="0">20k</text>
+<text x="335.0" y="264" fill="#f5fcf7" font-size="17" font-weight="500" text-anchor="middle" letter-spacing="0">40k</text>
+<text x="460.0" y="264" fill="#f5fcf7" font-size="17" font-weight="500" text-anchor="middle" letter-spacing="0">60k</text>
+<text x="585.0" y="264" fill="#f5fcf7" font-size="17" font-weight="500" text-anchor="middle" letter-spacing="0">80k</text>
+<text x="710.0" y="264" fill="#f5fcf7" font-size="17" font-weight="500" text-anchor="middle" letter-spacing="0">100k</text>
+<path d="M85 204L585 76H710V204Z" fill="url(#area)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="85" y="204" width="625" height="32" rx="0" fill="#153422" stroke="none"/>
+<path d="M85 204H710" fill="none" stroke="#a7ffbd" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M85 204L585 76H710" fill="none" stroke="#30d158" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="460" cy="108" r="6" fill="#080e0b" stroke="#a7ffbd" stroke-width="3"/>
+<path d="M460 108V55H375" fill="none" stroke="#a7ffbd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="363" y="61" fill="#a7ffbd" font-size="18" font-weight="650" text-anchor="end" letter-spacing="0">60k views earn 80</text>
+<text x="646" y="104" fill="#f5fcf7" font-size="18" font-weight="600" text-anchor="middle" letter-spacing="0">100 cap</text>
+<text x="395" y="226" fill="#a7ffbd" font-size="17" font-weight="600" text-anchor="middle" letter-spacing="0">20 USDC for delivery</text>
+</svg></button></figure><p>A rejected delivery earns zero. An accepted edit earns 20 USDC even without a valid performance report. The bonus reaches its ceiling at 80,000 qualifying views. A clip with 150,000 earns the same 100 USDC total.</p>
 <h3>What a correction costs</h3>
 <p>Suppose a clip shows 60,000 views in its first week. The platform later removes most of them. If the agreed final report shows 9,000 qualifying views, the creator earns 29 USDC. The sponsor does not have to recover a provisional payment from a wallet.</p>
 <p>A platform outage can also remove a legitimate bonus. The delivery fee gives the creator a way to price that risk. A sponsor offering zero delivery pay places the full measurement risk on the creator.</p>
 <h3>Closing the round</h3>
 <p>After each entry reaches a result, the vault records a balance for each recipient. Anyone can trigger payment to that address. One recipient’s failed transfer leaves other balances available. The sponsor can recover unused funds without waiting for creators to withdraw.</p>
-</section><section id="s04"><h2><span>04</span>What counts as evidence</h2><p>A campaign should pay for the strongest signal it can actually verify. Klipd offers four distinct arrangements. Each exposes a different dependency to the creator.</p>
+</div>
+<div class="folio"><span>Lohan Mangaka &nbsp; / &nbsp; 11 December 2026</span><b>03 &nbsp; / &nbsp; 09</b></div>
+</section><section id="s04" class="sheet">
+<div class="running"><b><img src="art/klipd.svg" width="34" height="34" alt="">Klipd DAO</b><span>White paper &nbsp; / &nbsp; v0.2</span></div>
+<div class="story"><div class="kicker"><span>04</span>Evidence</div>
+<h2>What counts as evidence</h2><p>A sponsor chooses one of four ways to verify work. Each relies on a different source of evidence.</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -122,55 +273,93 @@
 </tr>
 </tbody>
 </table></div>
-<h3>Binding a report to a clip</h3>
+<figure><figcaption><span>Fig. 04</span> Verifying a platform report</figcaption>
+<button class="expand" aria-label="Enlarge figure 04. The policy checks facts by proof or threshold signatures before applying the reward formula."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 253"  role="img" aria-label="The policy checks facts by proof or threshold signatures before applying the reward formula." font-family="Inter, Arial, sans-serif">
+<title>The policy checks facts by proof or threshold signatures before applying the reward formula.</title>
+<rect x="0" y="0" width="760" height="253" rx="16" fill="#080e0b" stroke="none"/>
+<text x="38" y="44" fill="#a7bbb1" font-size="15" font-weight="650" text-anchor="start" letter-spacing="1.4">OBSERVATION</text>
+<text x="320" y="44" fill="#a7bbb1" font-size="15" font-weight="650" text-anchor="start" letter-spacing="1.4">VERIFICATION</text>
+<text x="561" y="44" fill="#a7bbb1" font-size="15" font-weight="650" text-anchor="start" letter-spacing="1.4">DECISION</text>
+<rect x="35" y="66" width="177" height="42" rx="9" fill="#12201a" stroke="#34473b"/>
+<text x="123" y="93" fill="#f5fcf7" font-size="18" font-weight="520" text-anchor="middle" letter-spacing="0">Post + owner</text>
+<rect x="35" y="123" width="177" height="42" rx="9" fill="#12201a" stroke="#34473b"/>
+<text x="123" y="150" fill="#f5fcf7" font-size="18" font-weight="520" text-anchor="middle" letter-spacing="0">Time window</text>
+<rect x="35" y="180" width="177" height="42" rx="9" fill="#12201a" stroke="#34473b"/>
+<text x="123" y="207" fill="#f5fcf7" font-size="18" font-weight="520" text-anchor="middle" letter-spacing="0">Metric + count</text>
+<path d="M212 87H225Q246 87 246 108V180Q246 201 225 201H212M212 144H246" fill="none" stroke="#30d158" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M246 144H289m-8 -6 8 6-8 6" fill="none" stroke="#30d158" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="295" y="78" width="183" height="132" rx="14" fill="#153422" stroke="#38884a"/>
+<text x="386" y="114" fill="#a7ffbd" font-size="20" font-weight="620" text-anchor="middle" letter-spacing="0">Pinned proof</text>
+<text x="386" y="146" fill="#a7bbb1" font-size="17" font-weight="450" text-anchor="middle" letter-spacing="0">or</text>
+<text x="386" y="177" fill="#a7ffbd" font-size="20" font-weight="620" text-anchor="middle" letter-spacing="0">4 of 5 signers</text>
+<path d="M478 144H535m-8 -6 8 6-8 6" fill="none" stroke="#30d158" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="565" y="105" fill="#30d158" font-size="21" font-weight="680" text-anchor="start" letter-spacing="0">Valid</text>
+<text x="565" y="130" fill="#f5fcf7" font-size="18" font-weight="500" text-anchor="start" letter-spacing="0">Apply formula</text>
+<path d="M566 146H716" fill="none" stroke="#34473b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="565" y="176" fill="#ffc880" font-size="21" font-weight="680" text-anchor="start" letter-spacing="0">Invalid</text>
+<text x="565" y="200" fill="#f5fcf7" font-size="18" font-weight="500" text-anchor="start" letter-spacing="0">Reject report</text>
+</svg></button></figure><h3>Binding a report to a clip</h3>
 <p>A report binds the campaign, creator, platform account, post identifier, measurement period and metric. A valid report for one clip cannot be reused for a different one. A hash can commit to a file, but the contract still needs a verified proof or the required signatures before it can pay.</p>
 <p>The distinction matters for social data. <a href="https://developers.tiktok.com/docs/en/tiktok-api-v2-video-query">TikTok’s video query</a> can establish which videos belong to an authorized user. A view count alone cannot establish organic reach. <a href="https://developers.google.com/youtube/terms/developer-policies">YouTube’s developer policies</a> restrict how API clients use and retain data. Every integration needs permission for the particular reward rule it implements.</p>
 <blockquote>
 <p>A sponsor who wants measurable financial support can match 20% of actual USDC receipts. A clip that brings in 300 USDC earns 60, subject to the published cap.</p>
 </blockquote>
-</section><section id="s05"><h2><span>05</span>Resolving a disagreement</h2><p>The vault checks arithmetic, signatures and duplicate entries directly. A human panel may answer a narrower question, such as whether a clip contains an unauthorized copy of another creator’s edit. The sponsor must list permissible objections and identify the reviewers before anyone joins.</p>
-<h3>A clock for every objection</h3>
-<div class="table"><table>
-<thead>
-<tr>
-<th>Time from registration</th>
-<th>Reference social campaign with review</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Days 0–3</td>
-<td>Anyone can challenge eligibility with a bond and evidence.</td>
-</tr>
-<tr>
-<td>By day 9</td>
-<td>A delivery decision, including one appeal, becomes final.</td>
-</tr>
-<tr>
-<td>Days 30–33</td>
-<td>Submit a report for the defined observation period.</td>
-</tr>
-<tr>
-<td>Days 33–36</td>
-<td>Contest a positive performance claim on listed grounds.</td>
-</tr>
-<tr>
-<td>By day 42</td>
-<td>The rules determine the final bonus or pool weight.</td>
-</tr>
-</tbody>
-</table></div>
+</div>
+<div class="folio"><span>Lohan Mangaka &nbsp; / &nbsp; 11 December 2026</span><b>04 &nbsp; / &nbsp; 09</b></div>
+</section><section id="s05" class="sheet">
+<div class="running"><b><img src="art/klipd.svg" width="34" height="34" alt="">Klipd DAO</b><span>White paper &nbsp; / &nbsp; v0.2</span></div>
+<div class="story"><div class="kicker"><span>05</span>Disputes</div>
+<h2>Resolving a disagreement</h2><p>The vault checks arithmetic, signatures and duplicate entries directly. A human panel may answer a narrower question, such as whether a clip contains an unauthorized copy of another creator’s edit. The sponsor must list permissible objections and identify the reviewers before anyone joins.</p>
+<figure><figcaption><span>Fig. 05</span> Two review windows</figcaption>
+<button class="expand" aria-label="Enlarge figure 05. Delivery resolves by day nine. A separate performance process ends by day forty-two."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 281"  role="img" aria-label="Delivery resolves by day nine. A separate performance process ends by day forty-two." font-family="Inter, Arial, sans-serif">
+<title>Delivery resolves by day nine. A separate performance process ends by day forty-two.</title>
+<rect x="0" y="0" width="760" height="281" rx="16" fill="#080e0b" stroke="none"/>
+<text x="29" y="73" fill="#f5fcf7" font-size="20" font-weight="640" text-anchor="start" letter-spacing="0">Delivery</text>
+<rect x="201" y="46" width="166" height="39" rx="5" fill="#153422" stroke="none"/>
+<text x="284.0" y="72" fill="#a7ffbd" font-size="17" font-weight="540" text-anchor="middle" letter-spacing="0">Objections</text>
+<rect x="371" y="46" width="331" height="39" rx="5" fill="#203e2b" stroke="none"/>
+<text x="536.5" y="72" fill="#a7ffbd" font-size="17" font-weight="540" text-anchor="middle" letter-spacing="0">Review + appeal</text>
+<path d="M201 97H706" fill="none" stroke="#30d158" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="201" cy="97" r="5" fill="#080e0b" stroke="#a7ffbd" stroke-width="2.5"/>
+<text x="201" y="129" fill="#f5fcf7" font-size="17" font-weight="550" text-anchor="middle" letter-spacing="0">Day 0</text>
+<circle cx="371" cy="97" r="5" fill="#080e0b" stroke="#a7ffbd" stroke-width="2.5"/>
+<text x="371" y="129" fill="#f5fcf7" font-size="17" font-weight="550" text-anchor="middle" letter-spacing="0">Day 3</text>
+<circle cx="706" cy="97" r="5" fill="#080e0b" stroke="#a7ffbd" stroke-width="2.5"/>
+<text x="706" y="129" fill="#f5fcf7" font-size="17" font-weight="550" text-anchor="middle" letter-spacing="0">Day 9</text>
+<text x="29" y="196" fill="#f5fcf7" font-size="20" font-weight="640" text-anchor="start" letter-spacing="0">Performance</text>
+<rect x="201" y="169" width="125" height="39" rx="5" fill="#153422" stroke="none"/>
+<text x="263.5" y="195" fill="#a7ffbd" font-size="17" font-weight="540" text-anchor="middle" letter-spacing="0">Report</text>
+<rect x="330" y="169" width="125" height="39" rx="5" fill="#153422" stroke="none"/>
+<text x="392.5" y="195" fill="#a7ffbd" font-size="17" font-weight="540" text-anchor="middle" letter-spacing="0">Objections</text>
+<rect x="459" y="169" width="243" height="39" rx="5" fill="#203e2b" stroke="none"/>
+<text x="580.5" y="195" fill="#a7ffbd" font-size="17" font-weight="540" text-anchor="middle" letter-spacing="0">Review + appeal</text>
+<path d="M201 220H706" fill="none" stroke="#30d158" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="201" cy="220" r="5" fill="#080e0b" stroke="#a7ffbd" stroke-width="2.5"/>
+<text x="201" y="252" fill="#f5fcf7" font-size="17" font-weight="550" text-anchor="middle" letter-spacing="0">Day 30</text>
+<circle cx="330" cy="220" r="5" fill="#080e0b" stroke="#a7ffbd" stroke-width="2.5"/>
+<text x="330" y="252" fill="#f5fcf7" font-size="17" font-weight="550" text-anchor="middle" letter-spacing="0">Day 33</text>
+<circle cx="459" cy="220" r="5" fill="#080e0b" stroke="#a7ffbd" stroke-width="2.5"/>
+<text x="459" y="252" fill="#f5fcf7" font-size="17" font-weight="550" text-anchor="middle" letter-spacing="0">Day 36</text>
+<circle cx="706" cy="220" r="5" fill="#080e0b" stroke="#a7ffbd" stroke-width="2.5"/>
+<text x="706" y="252" fill="#f5fcf7" font-size="17" font-weight="550" text-anchor="middle" letter-spacing="0">Day 42</text>
+<path d="M28 149H731" fill="none" stroke="#34473b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+</svg></button></figure><p>The clock starts at registration. Anyone can challenge delivery in the first three days. The decision is final by day 9. For a performance bonus, the creator submits a report during days 30–33. Challenges to a positive claim close on day 36. The final bonus or pool weight is determined by day 42.</p>
+<h3>How a panel decides</h3>
 <p>Four of five primary reviewers must agree on a ground to reject a claim. Anyone may fund one appeal. Five of seven separate reviewers must agree to reverse the decision. If either panel fails to reach its threshold, the prior result stands. Reviewers cannot choose a different recipient or invent a payment amount.</p>
 <h3>The cost of human review</h3>
 <p>The challenger prepays review costs and posts a bond. A failed challenge transfers the bond to the creator. A successful challenge returns it to the challenger. For a small award, the cost may exceed the amount in question. Such rounds can use objective rules alone.</p>
 <p>Deadlines determine outcomes. A participant or a paid caller still needs to submit a transaction to record them. The design assumes the network is operating and someone is willing to call.</p>
-</section><section id="s06"><h2><span>06</span>Campaign arbitrage and agencies</h2><p>An agency can find a funded campaign, recruit creators and earn a margin on the work it coordinates. It might provide training, editing tools, distribution, verification or access to local payment services. One agency can work across many sponsors without holding their deposits.</p>
-<h3>A disclosed margin</h3>
+</div>
+<div class="folio"><span>Lohan Mangaka &nbsp; / &nbsp; 11 December 2026</span><b>05 &nbsp; / &nbsp; 09</b></div>
+</section><section id="s06" class="sheet">
+<div class="running"><b><img src="art/klipd.svg" width="34" height="34" alt="">Klipd DAO</b><span>White paper &nbsp; / &nbsp; v0.2</span></div>
+<div class="story"><div class="kicker"><span>06</span>Agencies</div>
+<h2>Campaign arbitrage and agencies</h2><p>An agency can find a funded campaign, recruit creators and earn a margin on the work it coordinates. It might provide training, editing tools, distribution, verification or access to local payment services. One agency can work across many sponsors without holding their deposits.</p>
 <p>A sponsor pays 2 USDC per thousand qualifying views. An agency offers creators 1.40 and retains 0.60. The creator signs the split before entering. The round must explicitly allow the 30% commission used in this example. The proposed default ceiling is 20%.</p>
 <div class="table"><table>
 <thead>
 <tr>
-<th>Qualifying views across eligible entries</th>
+<th>Eligible views</th>
 <th style="text-align:right">Gross USDC</th>
 <th style="text-align:right">Creators</th>
 <th style="text-align:right">Agency</th>
@@ -198,13 +387,57 @@
 </tbody>
 </table></div>
 <p>These figures assume sufficient funded capacity and no binding entry caps. The agency column is gross revenue before its costs. The vault pays each side directly and permits only one commission layer.</p>
-<h3>Buying a future bonus</h3>
+<figure><figcaption><span>Fig. 06</span> A signed commission split</figcaption>
+<button class="expand" aria-label="Enlarge figure 06. A two-USDC award splits into 1.40 for the creator and 0.60 for the agency."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 255"  role="img" aria-label="A two-USDC award splits into 1.40 for the creator and 0.60 for the agency." font-family="Inter, Arial, sans-serif">
+<title>A two-USDC award splits into 1.40 for the creator and 0.60 for the agency.</title>
+<rect x="0" y="0" width="760" height="255" rx="16" fill="#080e0b" stroke="none"/>
+<text x="35" y="93" fill="#f5fcf7" font-size="41" font-weight="670" text-anchor="start" letter-spacing="0">2.00</text>
+<text x="37" y="122" fill="#a7bbb1" font-size="18" font-weight="500" text-anchor="start" letter-spacing="0">USDC gross</text>
+<text x="37" y="149" fill="#a7bbb1" font-size="18" font-weight="500" text-anchor="start" letter-spacing="0">per 1k views</text>
+<path d="M201 66H255C370 66 371 25 498 25H535V109H498C371 109 370 150 255 150H201Z" fill="#30d158" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M201 151H255C370 151 371 183 498 183H535V219H498C371 219 370 187 255 187H201Z" fill="#a7ffbd" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+<text x="565" y="68" fill="#f5fcf7" font-size="34" font-weight="680" text-anchor="start" letter-spacing="0">1.40</text>
+<text x="566" y="97" fill="#30d158" font-size="18" font-weight="580" text-anchor="start" letter-spacing="0">Creator · 70%</text>
+<text x="565" y="194" fill="#f5fcf7" font-size="34" font-weight="680" text-anchor="start" letter-spacing="0">0.60</text>
+<text x="566" y="223" fill="#a7ffbd" font-size="18" font-weight="580" text-anchor="start" letter-spacing="0">Agency · 30%</text>
+</svg></button></figure><h3>Buying a future bonus</h3>
 <p>An agency may also pay a creator 30 USDC today for the right to the creator’s future net bonus. If that claim settles at 48, the buyer makes 18 before costs. If the bonus is zero, the buyer loses 30. The creator keeps the advance. The sponsor’s vault releases no money early.</p>
 <p>The assignment is optional and requires separate consent. A buyer must account for the possibility that a creator stops supplying evidence after receiving cash.</p>
-</section><section id="s07"><h2><span>07</span>Following every USDC</h2><p>The sponsor funds the maximum rewards, a fee reserve and a separate budget for callers who complete settlement work. Proof production and professional monitoring may have their own quotes. The protocol charges its percentage only on awards actually earned.</p>
+</div>
+<div class="folio"><span>Lohan Mangaka &nbsp; / &nbsp; 11 December 2026</span><b>06 &nbsp; / &nbsp; 09</b></div>
+</section><section id="s07" class="sheet">
+<div class="running"><b><img src="art/klipd.svg" width="34" height="34" alt="">Klipd DAO</b><span>White paper &nbsp; / &nbsp; v0.2</span></div>
+<div class="story"><div class="kicker"><span>07</span>Accounting</div>
+<h2>Following every USDC</h2><p>The sponsor funds rewards, a fee reserve and a budget for settlement work. Proof production and monitoring may cost extra. The protocol charges its fee only on earned awards.</p>
 <h3>A round with unused capacity</h3>
 <p>Of 100 available places, 90 register and 80 qualify for delivery. Seventy of those earn a 60 USDC bonus. The sponsor deposited 10,000 for awards, 600 for possible fees and 15 for settlement work.</p>
-<div class="table"><table>
+<figure><figcaption><span>Fig. 07</span> Where the deposit goes</figcaption>
+<button class="expand" aria-label="Enlarge figure 07. The entire 10,615 USDC deposit is accounted for across four destinations."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 292"  role="img" aria-label="The entire 10,615 USDC deposit is accounted for across four destinations." font-family="Inter, Arial, sans-serif">
+<title>The entire 10,615 USDC deposit is accounted for across four destinations.</title>
+<rect x="0" y="0" width="760" height="292" rx="16" fill="#080e0b" stroke="none"/>
+<circle cx="163" cy="146" r="92" fill="none" stroke="#34473b" stroke-width="27"/>
+<circle cx="163" cy="146" r="92" stroke-width="27" fill="none" stroke="#30d158" transform="rotate(-90 163 146)" stroke-dasharray="315.846 580" stroke-dashoffset="0.000"/>
+<rect x="331" y="56" width="14" height="14" rx="3" fill="#30d158" stroke="none"/>
+<text x="364" y="70" fill="#f5fcf7" font-size="19" font-weight="500" text-anchor="start" letter-spacing="0">Awards</text>
+<text x="706" y="70" fill="#f5fcf7" font-size="21" font-weight="620" text-anchor="end" letter-spacing="0">5,800.00</text>
+<path d="M330 89H708" fill="none" stroke="#34473b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="163" cy="146" r="92" stroke-width="27" fill="none" stroke="#91a7a0" transform="rotate(-90 163 146)" stroke-dasharray="242.575 580" stroke-dashoffset="-315.846"/>
+<rect x="331" y="110" width="14" height="14" rx="3" fill="#91a7a0" stroke="none"/>
+<text x="364" y="124" fill="#f5fcf7" font-size="19" font-weight="500" text-anchor="start" letter-spacing="0">Refund</text>
+<text x="706" y="124" fill="#f5fcf7" font-size="21" font-weight="620" text-anchor="end" letter-spacing="0">4,454.50</text>
+<path d="M330 143H708" fill="none" stroke="#34473b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="163" cy="146" r="92" stroke-width="27" fill="none" stroke="#a7ffbd" transform="rotate(-90 163 146)" stroke-dasharray="18.951 580" stroke-dashoffset="-558.422"/>
+<rect x="331" y="164" width="14" height="14" rx="3" fill="#a7ffbd" stroke="none"/>
+<text x="364" y="178" fill="#f5fcf7" font-size="19" font-weight="500" text-anchor="start" letter-spacing="0">Protocol fee</text>
+<text x="706" y="178" fill="#f5fcf7" font-size="21" font-weight="620" text-anchor="end" letter-spacing="0">348.00</text>
+<path d="M330 197H708" fill="none" stroke="#34473b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="163" cy="146" r="92" stroke-width="27" fill="none" stroke="#ffc880" transform="rotate(-90 163 146)" stroke-dasharray="0.681 580" stroke-dashoffset="-577.372"/>
+<rect x="331" y="218" width="14" height="14" rx="3" fill="#ffc880" stroke="none"/>
+<text x="364" y="232" fill="#f5fcf7" font-size="19" font-weight="500" text-anchor="start" letter-spacing="0">Callers</text>
+<text x="706" y="232" fill="#f5fcf7" font-size="21" font-weight="620" text-anchor="end" letter-spacing="0">12.50</text>
+<text x="163" y="145" fill="#f5fcf7" font-size="29" font-weight="680" text-anchor="middle" letter-spacing="0">10,615</text>
+<text x="163" y="169" fill="#a7bbb1" font-size="16" font-weight="550" text-anchor="middle" letter-spacing="0">USDC</text>
+</svg></button></figure><div class="table"><table>
 <thead>
 <tr>
 <th>Destination</th>
@@ -241,14 +474,36 @@
 </tbody>
 </table></div>
 <h3>Keeping the promise solvent</h3>
-<p>At any moment, the vault must hold enough USDC to cover unallocated funds, reserved fees, unpaid credits, bonds and any remaining discounts. When the vault records an award, it reduces the available reward balance by exactly the amount it credits to recipients. A withdrawal reduces the recipient’s credit and the cash balance together.</p>
+<p>Vault assets must cover unallocated funds, fee reserves, unpaid credits, bonds and discounts. An award moves the same amount from the reward budget to recipient credits. A withdrawal reduces the credit and the cash balance together.</p>
 <blockquote>
 <p>A vault can balance perfectly and still pay for a false report. Accounting and evidence require separate tests.</p>
 </blockquote>
-</section><section id="s08"><h2><span>08</span>Why a sponsor might use KLIPD</h2><p>The proposed KLIPD token has a fixed supply and two uses. Holders can lock it to vote on limited policy decisions. Sponsors can burn it to recover part of a fee they have already paid. A creator can earn and withdraw USDC without owning KLIPD.</p>
+</div>
+<div class="folio"><span>Lohan Mangaka &nbsp; / &nbsp; 11 December 2026</span><b>07 &nbsp; / &nbsp; 09</b></div>
+</section><section id="s08" class="sheet">
+<div class="running"><b><img src="art/klipd.svg" width="34" height="34" alt="">Klipd DAO</b><span>White paper &nbsp; / &nbsp; v0.2</span></div>
+<div class="story"><div class="kicker"><span>08</span>KLIPD</div>
+<h2>Why a sponsor might use KLIPD</h2><p>The proposed KLIPD token has a fixed supply and two uses. Holders can lock it to vote on limited policy decisions. Sponsors can burn it to recover part of a fee they have already paid. A creator can earn and withdraw USDC without owning KLIPD.</p>
 <h3>A decision a sponsor can price</h3>
-<p>In the previous round, the gross fee is 348 USDC. The proposed maximum discount is 2% of the 5,800 earned, or 116 USDC. The remaining 232 goes to the protocol. At an illustrative quote of 10 KLIPD per USDC of discount, the sponsor would burn 1,160 KLIPD.</p>
-<div class="table"><table>
+<p>In the previous round, the gross fee is 348 USDC. The proposed maximum discount is 2% of the 5,800 earned, or 116 USDC. The protocol receives at least 232. At an illustrative quote of 10 KLIPD per USDC of discount, the sponsor would burn 1,160 KLIPD.</p>
+<figure><figcaption><span>Fig. 08</span> Burn or pay the full fee</figcaption>
+<button class="expand" aria-label="Enlarge figure 08. The sponsor can burn 1,160 KLIPD for a 116 USDC discount or let it expire."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 265"  role="img" aria-label="The sponsor can burn 1,160 KLIPD for a 116 USDC discount or let it expire." font-family="Inter, Arial, sans-serif">
+<title>The sponsor can burn 1,160 KLIPD for a 116 USDC discount or let it expire.</title>
+<rect x="0" y="0" width="760" height="265" rx="16" fill="#080e0b" stroke="none"/>
+<text x="33" y="44" fill="#f5fcf7" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">348 USDC gross fee</text>
+<rect x="33" y="71" width="460" height="47" rx="7" fill="#30d158" stroke="none"/>
+<rect x="499" y="71" width="228" height="47" rx="7" fill="#a7ffbd" stroke="none"/>
+<text x="263" y="102" fill="#080e0b" font-size="20" font-weight="650" text-anchor="middle" letter-spacing="0">232 to the protocol</text>
+<text x="613" y="102" fill="#080e0b" font-size="20" font-weight="650" text-anchor="middle" letter-spacing="0">116 held</text>
+<path d="M613 118V137Q613 149 601 149H221Q209 149 209 161V176M613 137V176" fill="none" stroke="#a7ffbd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M203 169l6 7 6 -7" fill="none" stroke="#a7ffbd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="209" y="204" fill="#a7bbb1" font-size="19" font-weight="520" text-anchor="middle" letter-spacing="0">Burn 1,160 KLIPD</text>
+<text x="209" y="233" fill="#f5fcf7" font-size="21" font-weight="650" text-anchor="middle" letter-spacing="0">Sponsor recovers 116</text>
+<path d="M607 169l6 7 6 -7" fill="none" stroke="#a7ffbd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="613" y="204" fill="#a7bbb1" font-size="19" font-weight="520" text-anchor="middle" letter-spacing="0">Skip the burn</text>
+<text x="613" y="233" fill="#f5fcf7" font-size="21" font-weight="650" text-anchor="middle" letter-spacing="0">Protocol keeps 116</text>
+<text x="411" y="220" fill="#30d158" font-size="15" font-weight="700" text-anchor="middle" letter-spacing="1">OR</text>
+</svg></button></figure><div class="table"><table>
 <thead>
 <tr>
 <th>Cost per KLIPD</th>
@@ -277,15 +532,51 @@
 <p>The vault fixes the quote at creation. For 30 days after closing, the sponsor can use some or all of the discount. Unused funds then become protocol fees. No exchange price feed or treasury trade is required.</p>
 <h3>Limits of the mechanism</h3>
 <p>At high market prices, sponsors may stop burning tokens. At low demand, there may be little reason to buy them. A finite supply also limits cumulative burns. The quote establishes a sponsor’s break-even point for one round. It provides no price floor, right to treasury assets or assurance of appreciation.</p>
-</section><section id="s09"><h2><span>09</span>Governance and scale</h2><p>The proposed DAO can allocate earned fees to security reviews, shared infrastructure and grants. It can change settings for future rounds within published limits. It cannot change a live round’s reviewer, reverse an award, spend campaign deposits or vote itself new tokens.</p>
-<p>The design delays voting power for new locks, records historical voting weight and imposes a minimum 14-day execution delay. Concentrated ownership can still influence spending. The strongest limit on that influence is the set of actions the contracts never give the DAO.</p>
+</div>
+<div class="folio"><span>Lohan Mangaka &nbsp; / &nbsp; 11 December 2026</span><b>08 &nbsp; / &nbsp; 09</b></div>
+</section><section id="s09" class="sheet">
+<div class="running"><b><img src="art/klipd.svg" width="34" height="34" alt="">Klipd DAO</b><span>White paper &nbsp; / &nbsp; v0.2</span></div>
+<div class="story"><div class="kicker"><span>09</span>Governance</div>
+<h2>Governance and scale</h2><p>The DAO can allocate earned fees to security reviews, infrastructure and grants. It can change settings for future rounds within published limits. It cannot change a live round’s reviewer, reverse an award, spend campaign deposits or vote itself new tokens.</p>
+<figure><figcaption><span>Fig. 09</span> The limits of a vote</figcaption>
+<button class="expand" aria-label="Enlarge figure 09. Governance has authority over future policy and grants, never existing vault obligations."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 264"  role="img" aria-label="Governance has authority over future policy and grants, never existing vault obligations." font-family="Inter, Arial, sans-serif">
+<title>Governance has authority over future policy and grants, never existing vault obligations.</title>
+<rect x="0" y="0" width="760" height="264" rx="16" fill="#080e0b" stroke="none"/>
+<rect x="25" y="24" width="444" height="216" rx="12" fill="#153422" stroke="none"/>
+<text x="48" y="60" fill="#a7ffbd" font-size="23" font-weight="650" text-anchor="start" letter-spacing="0">DAO authority</text>
+<text x="517" y="60" fill="#f5fcf7" font-size="23" font-weight="650" text-anchor="start" letter-spacing="0">Protected</text>
+<path d="M490 32V228" fill="none" stroke="#a7bbb1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<path d="M63 106v52" fill="none" stroke="#30d158" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="63" cy="100" r="12" fill="#30d158" stroke="none" stroke-width="1"/>
+<text x="63" y="105" fill="#080e0b" font-size="14" font-weight="750" text-anchor="middle" letter-spacing="0">1</text>
+<text x="91" y="106" fill="#f5fcf7" font-size="19" font-weight="520" text-anchor="start" letter-spacing="0">Lock and vote</text>
+<text x="551" y="106" fill="#f5fcf7" font-size="18" font-weight="510" text-anchor="start" letter-spacing="0">Live terms</text>
+<rect x="517" y="95" width="17" height="14" rx="3" fill="none" stroke="#a7bbb1"/>
+<path d="M520 95v-5a5.5 5.5 0 0 1 11 0v5" fill="none" stroke="#a7bbb1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M63 157v52" fill="none" stroke="#30d158" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="63" cy="151" r="12" fill="#30d158" stroke="none" stroke-width="1"/>
+<text x="63" y="156" fill="#080e0b" font-size="14" font-weight="750" text-anchor="middle" letter-spacing="0">2</text>
+<text x="91" y="157" fill="#f5fcf7" font-size="19" font-weight="520" text-anchor="start" letter-spacing="0">Wait at least 14 days</text>
+<text x="551" y="157" fill="#f5fcf7" font-size="18" font-weight="510" text-anchor="start" letter-spacing="0">Reserved funds</text>
+<rect x="517" y="146" width="17" height="14" rx="3" fill="none" stroke="#a7bbb1"/>
+<path d="M520 146v-5a5.5 5.5 0 0 1 11 0v5" fill="none" stroke="#a7bbb1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="63" cy="202" r="12" fill="#30d158" stroke="none" stroke-width="1"/>
+<text x="63" y="207" fill="#080e0b" font-size="14" font-weight="750" text-anchor="middle" letter-spacing="0">3</text>
+<text x="91" y="208" fill="#f5fcf7" font-size="19" font-weight="520" text-anchor="start" letter-spacing="0">Fund grants or set future policy</text>
+<text x="551" y="208" fill="#f5fcf7" font-size="18" font-weight="510" text-anchor="start" letter-spacing="0">Earned credits</text>
+<rect x="517" y="197" width="17" height="14" rx="3" fill="none" stroke="#a7bbb1"/>
+<path d="M520 197v-5a5.5 5.5 0 0 1 11 0v5" fill="none" stroke="#a7bbb1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+</svg></button></figure><p>The design delays voting power for new locks, records historical voting weight and imposes a minimum 14-day execution delay. Concentrated ownership can still influence spending. The vault itself enforces the limits on what voters can change.</p>
 <h3>Capacity has two costs</h3>
-<p>One million registrations per month at five calls each averages about 1.93 calls per second. A deadline burst at twenty times that average would require about 38.6. These are workload estimates. Real limits depend on proof sizes, <a href="https://docs.base.org/specifications/transactions/network-fees">Base fees</a>, transaction capacity and how quickly reviewers can work.</p>
+<p>One million registrations in 30 days at five calls each average 1.93 calls per second. A deadline burst at twenty times that average would require about 38.6. These are workload estimates. Real limits depend on proof sizes, <a href="https://docs.base.org/specifications/transactions/network-fees">Base fees</a>, transaction capacity and how quickly reviewers can work.</p>
 <p>Capital may constrain the market first. One million simultaneous 100 USDC reservations require 100 million USDC of backing even if the average eventual award is only 10. Shorter rounds, smaller caps and prize pools reduce idle capital. Lending campaign funds would put the promise at risk.</p>
-<h3>What still has to be proved</h3>
-<p>The accompanying arithmetic model checks 50,000 simulated rounds. Live deployment still requires independent contract and proof audits, platform authorization, load testing, and legal review. <a href="https://www.circle.com/legal/usdc-terms">USDC issuer controls</a> and network interruptions remain external risks.</p>
+<h3>What remains to prove</h3>
+<p>The accounting model checks 50,000 simulated rounds. Live deployment still requires independent contract and proof audits, platform authorization, load testing, and legal review. <a href="https://www.circle.com/legal/usdc-terms">USDC issuer controls</a> and network interruptions remain external risks.</p>
 <p>The practical test is whether a sponsor and creator can settle the agreed work from a different application if Klipd itself goes offline.</p>
 <p><a href="https://github.com/lohanmangaka/klipd-dao/blob/main/Klipd_Protocol_Base.md">Technical specification</a> · <a href="https://github.com/lohanmangaka/klipd-dao/blob/main/Klipd_Accounting_Checks.py">Accounting model</a></p>
+</div>
+<div class="folio"><span>Lohan Mangaka &nbsp; / &nbsp; 11 December 2026</span><b>09 &nbsp; / &nbsp; 09</b></div>
 </section></main></div>
 <footer><div class="wrap bar"><span>© 2026 Lohan Mangaka · <a href="https://github.com/lohanmangaka/klipd-dao/blob/main/LICENSE">MIT License</a></span><a href="#top">Back to top ↑</a></div></footer>
+<dialog aria-label="Expanded diagram"><div><span></span><button aria-label="Close">Close ×</button></div><div class="zoom"></div></dialog>
 </body></html>

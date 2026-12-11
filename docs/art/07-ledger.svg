@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 292" width="760" height="292" role="img" aria-label="The entire 10,615 USDC deposit is accounted for across four destinations." font-family="Inter, Arial, sans-serif">
+<title>The entire 10,615 USDC deposit is accounted for across four destinations.</title>
+<rect x="0" y="0" width="760" height="292" rx="16" fill="#080e0b" stroke="none"/>
+<circle cx="163" cy="146" r="92" fill="none" stroke="#34473b" stroke-width="27"/>
+<circle cx="163" cy="146" r="92" stroke-width="27" fill="none" stroke="#30d158" transform="rotate(-90 163 146)" stroke-dasharray="315.846 580" stroke-dashoffset="0.000"/>
+<rect x="331" y="56" width="14" height="14" rx="3" fill="#30d158" stroke="none"/>
+<text x="364" y="70" fill="#f5fcf7" font-size="19" font-weight="500" text-anchor="start" letter-spacing="0">Awards</text>
+<text x="706" y="70" fill="#f5fcf7" font-size="21" font-weight="620" text-anchor="end" letter-spacing="0">5,800.00</text>
+<path d="M330 89H708" fill="none" stroke="#34473b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="163" cy="146" r="92" stroke-width="27" fill="none" stroke="#91a7a0" transform="rotate(-90 163 146)" stroke-dasharray="242.575 580" stroke-dashoffset="-315.846"/>
+<rect x="331" y="110" width="14" height="14" rx="3" fill="#91a7a0" stroke="none"/>
+<text x="364" y="124" fill="#f5fcf7" font-size="19" font-weight="500" text-anchor="start" letter-spacing="0">Refund</text>
+<text x="706" y="124" fill="#f5fcf7" font-size="21" font-weight="620" text-anchor="end" letter-spacing="0">4,454.50</text>
+<path d="M330 143H708" fill="none" stroke="#34473b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="163" cy="146" r="92" stroke-width="27" fill="none" stroke="#a7ffbd" transform="rotate(-90 163 146)" stroke-dasharray="18.951 580" stroke-dashoffset="-558.422"/>
+<rect x="331" y="164" width="14" height="14" rx="3" fill="#a7ffbd" stroke="none"/>
+<text x="364" y="178" fill="#f5fcf7" font-size="19" font-weight="500" text-anchor="start" letter-spacing="0">Protocol fee</text>
+<text x="706" y="178" fill="#f5fcf7" font-size="21" font-weight="620" text-anchor="end" letter-spacing="0">348.00</text>
+<path d="M330 197H708" fill="none" stroke="#34473b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="163" cy="146" r="92" stroke-width="27" fill="none" stroke="#ffc880" transform="rotate(-90 163 146)" stroke-dasharray="0.681 580" stroke-dashoffset="-577.372"/>
+<rect x="331" y="218" width="14" height="14" rx="3" fill="#ffc880" stroke="none"/>
+<text x="364" y="232" fill="#f5fcf7" font-size="19" font-weight="500" text-anchor="start" letter-spacing="0">Callers</text>
+<text x="706" y="232" fill="#f5fcf7" font-size="21" font-weight="620" text-anchor="end" letter-spacing="0">12.50</text>
+<text x="163" y="145" fill="#f5fcf7" font-size="29" font-weight="680" text-anchor="middle" letter-spacing="0">10,615</text>
+<text x="163" y="169" fill="#a7bbb1" font-size="16" font-weight="550" text-anchor="middle" letter-spacing="0">USDC</text>
+</svg>

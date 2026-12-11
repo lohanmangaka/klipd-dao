@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 264" width="760" height="264" role="img" aria-label="Governance has authority over future policy and grants, never existing vault obligations." font-family="Inter, Arial, sans-serif">
+<title>Governance has authority over future policy and grants, never existing vault obligations.</title>
+<rect x="0" y="0" width="760" height="264" rx="16" fill="#080e0b" stroke="none"/>
+<rect x="25" y="24" width="444" height="216" rx="12" fill="#153422" stroke="none"/>
+<text x="48" y="60" fill="#a7ffbd" font-size="23" font-weight="650" text-anchor="start" letter-spacing="0">DAO authority</text>
+<text x="517" y="60" fill="#f5fcf7" font-size="23" font-weight="650" text-anchor="start" letter-spacing="0">Protected</text>
+<path d="M490 32V228" fill="none" stroke="#a7bbb1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<path d="M63 106v52" fill="none" stroke="#30d158" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="63" cy="100" r="12" fill="#30d158" stroke="none" stroke-width="1"/>
+<text x="63" y="105" fill="#080e0b" font-size="14" font-weight="750" text-anchor="middle" letter-spacing="0">1</text>
+<text x="91" y="106" fill="#f5fcf7" font-size="19" font-weight="520" text-anchor="start" letter-spacing="0">Lock and vote</text>
+<text x="551" y="106" fill="#f5fcf7" font-size="18" font-weight="510" text-anchor="start" letter-spacing="0">Live terms</text>
+<rect x="517" y="95" width="17" height="14" rx="3" fill="none" stroke="#a7bbb1"/>
+<path d="M520 95v-5a5.5 5.5 0 0 1 11 0v5" fill="none" stroke="#a7bbb1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M63 157v52" fill="none" stroke="#30d158" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="63" cy="151" r="12" fill="#30d158" stroke="none" stroke-width="1"/>
+<text x="63" y="156" fill="#080e0b" font-size="14" font-weight="750" text-anchor="middle" letter-spacing="0">2</text>
+<text x="91" y="157" fill="#f5fcf7" font-size="19" font-weight="520" text-anchor="start" letter-spacing="0">Wait at least 14 days</text>
+<text x="551" y="157" fill="#f5fcf7" font-size="18" font-weight="510" text-anchor="start" letter-spacing="0">Reserved funds</text>
+<rect x="517" y="146" width="17" height="14" rx="3" fill="none" stroke="#a7bbb1"/>
+<path d="M520 146v-5a5.5 5.5 0 0 1 11 0v5" fill="none" stroke="#a7bbb1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="63" cy="202" r="12" fill="#30d158" stroke="none" stroke-width="1"/>
+<text x="63" y="207" fill="#080e0b" font-size="14" font-weight="750" text-anchor="middle" letter-spacing="0">3</text>
+<text x="91" y="208" fill="#f5fcf7" font-size="19" font-weight="520" text-anchor="start" letter-spacing="0">Fund grants or set future policy</text>
+<text x="551" y="208" fill="#f5fcf7" font-size="18" font-weight="510" text-anchor="start" letter-spacing="0">Earned credits</text>
+<rect x="517" y="197" width="17" height="14" rx="3" fill="none" stroke="#a7bbb1"/>
+<path d="M520 197v-5a5.5 5.5 0 0 1 11 0v5" fill="none" stroke="#a7bbb1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

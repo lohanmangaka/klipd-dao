@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 253" width="760" height="253" role="img" aria-label="The policy checks facts by proof or threshold signatures before applying the reward formula." font-family="Inter, Arial, sans-serif">
+<title>The policy checks facts by proof or threshold signatures before applying the reward formula.</title>
+<rect x="0" y="0" width="760" height="253" rx="16" fill="#080e0b" stroke="none"/>
+<text x="38" y="44" fill="#a7bbb1" font-size="15" font-weight="650" text-anchor="start" letter-spacing="1.4">OBSERVATION</text>
+<text x="320" y="44" fill="#a7bbb1" font-size="15" font-weight="650" text-anchor="start" letter-spacing="1.4">VERIFICATION</text>
+<text x="561" y="44" fill="#a7bbb1" font-size="15" font-weight="650" text-anchor="start" letter-spacing="1.4">DECISION</text>
+<rect x="35" y="66" width="177" height="42" rx="9" fill="#12201a" stroke="#34473b"/>
+<text x="123" y="93" fill="#f5fcf7" font-size="18" font-weight="520" text-anchor="middle" letter-spacing="0">Post + owner</text>
+<rect x="35" y="123" width="177" height="42" rx="9" fill="#12201a" stroke="#34473b"/>
+<text x="123" y="150" fill="#f5fcf7" font-size="18" font-weight="520" text-anchor="middle" letter-spacing="0">Time window</text>
+<rect x="35" y="180" width="177" height="42" rx="9" fill="#12201a" stroke="#34473b"/>
+<text x="123" y="207" fill="#f5fcf7" font-size="18" font-weight="520" text-anchor="middle" letter-spacing="0">Metric + count</text>
+<path d="M212 87H225Q246 87 246 108V180Q246 201 225 201H212M212 144H246" fill="none" stroke="#30d158" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M246 144H289m-8 -6 8 6-8 6" fill="none" stroke="#30d158" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="295" y="78" width="183" height="132" rx="14" fill="#153422" stroke="#38884a"/>
+<text x="386" y="114" fill="#a7ffbd" font-size="20" font-weight="620" text-anchor="middle" letter-spacing="0">Pinned proof</text>
+<text x="386" y="146" fill="#a7bbb1" font-size="17" font-weight="450" text-anchor="middle" letter-spacing="0">or</text>
+<text x="386" y="177" fill="#a7ffbd" font-size="20" font-weight="620" text-anchor="middle" letter-spacing="0">4 of 5 signers</text>
+<path d="M478 144H535m-8 -6 8 6-8 6" fill="none" stroke="#30d158" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="565" y="105" fill="#30d158" font-size="21" font-weight="680" text-anchor="start" letter-spacing="0">Valid</text>
+<text x="565" y="130" fill="#f5fcf7" font-size="18" font-weight="500" text-anchor="start" letter-spacing="0">Apply formula</text>
+<path d="M566 146H716" fill="none" stroke="#34473b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="565" y="176" fill="#ffc880" font-size="21" font-weight="680" text-anchor="start" letter-spacing="0">Invalid</text>
+<text x="565" y="200" fill="#f5fcf7" font-size="18" font-weight="500" text-anchor="start" letter-spacing="0">Reject report</text>
+</svg>

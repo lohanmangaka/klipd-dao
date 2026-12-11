@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 273" width="760" height="273" role="img" aria-label="Sponsor deposits into the vault, which pays the creator and refunds the balance." font-family="Inter, Arial, sans-serif">
+<title>Sponsor deposits into the vault, which pays the creator and refunds the balance.</title>
+<rect x="0" y="0" width="760" height="273" rx="16" fill="#080e0b" stroke="none"/>
+<path d="M189 89H312m-8 -6 8 6-8 6" fill="none" stroke="#30d158" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="252" y="74" fill="#a7ffbd" font-size="16" font-weight="550" text-anchor="middle" letter-spacing="0">Deposit</text>
+<circle cx="125" cy="89" r="45" fill="#153422" stroke="#35704b" stroke-width="1.4"/>
+<g transform="translate(125 89)"><path d="M-22 -11l22 -11 22 11v4h-44zM-16 -2v15m11 -15v15m10 -15v15m11 -15v15M-21 20h42" fill="none" stroke="#a7ffbd" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="125" y="167" fill="#f5fcf7" font-size="24" font-weight="650" text-anchor="middle" letter-spacing="0">Sponsor</text>
+<text x="125" y="193" fill="#a7bbb1" font-size="17" font-weight="450" text-anchor="middle" letter-spacing="0">Funds the round</text>
+<path d="M444 89H567m-8 -6 8 6-8 6" fill="none" stroke="#30d158" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="507" y="74" fill="#a7ffbd" font-size="16" font-weight="550" text-anchor="middle" letter-spacing="0">Settlement</text>
+<circle cx="380" cy="89" r="45" fill="#30d158" stroke="#a7ffbd" stroke-width="1.4"/>
+<g transform="translate(380 89)"><path d="M-22 -19h44v38h-44zM-18 24v-5m36 5v-5M15 -7v14M-6 -9a9 9 0 1 0 .01 0M-6 0v-5m0 5 4 3m-4 -3-4 3" fill="none" stroke="#080e0b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="380" y="167" fill="#f5fcf7" font-size="24" font-weight="650" text-anchor="middle" letter-spacing="0">Vault</text>
+<text x="380" y="193" fill="#a7bbb1" font-size="17" font-weight="450" text-anchor="middle" letter-spacing="0">Reserves USDC</text>
+<circle cx="635" cy="89" r="45" fill="#153422" stroke="#35704b" stroke-width="1.4"/>
+<g transform="translate(635 89)"><path d="M0 -22a10 10 0 1 0 .01 0M-20 20v-3q0 -13 20 -13t20 13v3Z" fill="none" stroke="#a7ffbd" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="635" y="167" fill="#f5fcf7" font-size="24" font-weight="650" text-anchor="middle" letter-spacing="0">Creator</text>
+<text x="635" y="193" fill="#a7bbb1" font-size="17" font-weight="450" text-anchor="middle" letter-spacing="0">Collects reward</text>
+<path d="M380 208V238H125v-29m-5 7 5 -7 5 7" fill="none" stroke="#a7bbb1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="396" y="244" fill="#a7bbb1" font-size="17" font-weight="520" text-anchor="start" letter-spacing="0">Unused funds return to sponsor</text>
+</svg>

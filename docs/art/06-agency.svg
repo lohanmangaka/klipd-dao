@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 255" width="760" height="255" role="img" aria-label="A two-USDC award splits into 1.40 for the creator and 0.60 for the agency." font-family="Inter, Arial, sans-serif">
+<title>A two-USDC award splits into 1.40 for the creator and 0.60 for the agency.</title>
+<rect x="0" y="0" width="760" height="255" rx="16" fill="#080e0b" stroke="none"/>
+<text x="35" y="93" fill="#f5fcf7" font-size="41" font-weight="670" text-anchor="start" letter-spacing="0">2.00</text>
+<text x="37" y="122" fill="#a7bbb1" font-size="18" font-weight="500" text-anchor="start" letter-spacing="0">USDC gross</text>
+<text x="37" y="149" fill="#a7bbb1" font-size="18" font-weight="500" text-anchor="start" letter-spacing="0">per 1k views</text>
+<path d="M201 66H255C370 66 371 25 498 25H535V109H498C371 109 370 150 255 150H201Z" fill="#30d158" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M201 151H255C370 151 371 183 498 183H535V219H498C371 219 370 187 255 187H201Z" fill="#a7ffbd" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+<text x="565" y="68" fill="#f5fcf7" font-size="34" font-weight="680" text-anchor="start" letter-spacing="0">1.40</text>
+<text x="566" y="97" fill="#30d158" font-size="18" font-weight="580" text-anchor="start" letter-spacing="0">Creator · 70%</text>
+<text x="565" y="194" fill="#f5fcf7" font-size="34" font-weight="680" text-anchor="start" letter-spacing="0">0.60</text>
+<text x="566" y="223" fill="#a7ffbd" font-size="18" font-weight="580" text-anchor="start" letter-spacing="0">Agency · 30%</text>
+</svg>

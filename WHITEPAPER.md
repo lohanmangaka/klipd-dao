@@ -1,10 +1,12 @@
+[![Klipd DAO illustrated white paper](docs/art/banner.png)](https://lohanmangaka.github.io/klipd-dao/)
+
 # Klipd DAO
 
 **A permissionless market for short-form video rewards on Base**
 
-Lohan Mangaka · White paper v0.1 · 11 December 2026
+Lohan Mangaka · White paper v0.2 · 11 December 2026
 
-## 1. The value of a funded promise
+## 1. A funded promise
 
 A creator spends an afternoon cutting a video for a campaign that pays 1 USDC per thousand views. By the time the clip qualifies, other creators have exhausted the budget. The rate was public. The creator’s share of the budget was never reserved.
 
@@ -12,17 +14,21 @@ Klipd proposes a way to reserve that share before doing the work. A sponsor depo
 
 > A creator should be able to verify the maximum available reward, the evidence required and the last possible objection date before publishing a clip.
 
+![Sponsor deposits into the vault, which pays the creator and refunds the balance.](docs/art/01-vault.svg)
+
 ### What the contract can guarantee
 
 A vault can keep the sponsor from withdrawing committed funds. It can also prevent a creator from collecting twice. It cannot tell whether the person behind a video view was genuinely interested. That distinction shapes the design. Each campaign specifies how it measures a result and who can contest it.
 
-### What this paper proposes
+### Scope of the proposal
 
 Klipd combines independent campaign vaults, a market for verification work and limited token governance. The paper follows one campaign from funding to settlement, including what happens when a report never arrives. It describes a design under review. The contracts, social integrations and token have not been deployed as part of this publication.
 
 ## 2. Funding a campaign
 
 A campaign consists of one or more funded rounds. Each round has its own vault with a fixed budget, admission period, evidence policy, payment formula and fee schedule. A sponsor adds capacity by opening another round. Existing creators keep the terms they accepted.
+
+![One hundred funded places, with ninety registered and ten unfilled.](docs/art/02-capacity.svg)
 
 ### Two ways to allocate a budget
 
@@ -32,7 +38,7 @@ A campaign consists of one or more funded rounds. Each round has its own vault w
 
 ### Who gets a place
 
-Anyone can open a campaign. Open rounds can accept completed posts in transaction order or offer reservations before production. A short reservation can require a refundable bond. If the creator misses the publication deadline, anyone can release the place and apply the posted expiry terms.
+Anyone can launch a campaign. Open rounds can accept completed posts in transaction order or offer reservations before production. A short reservation can require a refundable bond. If the creator misses the publication deadline, anyone can release the place and apply the posted expiry terms.
 
 A sponsor can also issue invitations. Applications and limits must be visible before entry. An account limit can slow repeat submissions, but one person may control several accounts.
 
@@ -42,13 +48,9 @@ A sponsor can also issue invitations. Applications and limits must be visible be
 
 Consider a reserved award with 20 USDC for a qualifying edit, plus 1 USDC per thousand qualifying views up to another 80 USDC. The contract calculates the two payments separately. The delivery payment becomes final after the applicable review window.
 
-| Result at the measurement deadline | Delivery | Bonus | Total USDC |
-|---|---:|---:|---:|
-| Delivery rejected | 0 | 0 | 0 |
-| Valid edit, no valid report | 20 | 0 | 20 |
-| 9,000 qualifying views | 20 | 9 | 29 |
-| 60,000 qualifying views | 20 | 60 | 80 |
-| 150,000 qualifying views | 20 | 80 | 100 |
+![For an accepted edit, the reward rises from 20 to 100 USDC at 80,000 views and stays flat.](docs/art/03-reward.svg)
+
+A rejected delivery earns zero. An accepted edit earns 20 USDC even without a valid performance report. The bonus reaches its ceiling at 80,000 qualifying views. A clip with 150,000 earns the same 100 USDC total.
 
 ### What a correction costs
 
@@ -62,7 +64,7 @@ After each entry reaches a result, the vault records a balance for each recipien
 
 ## 4. What counts as evidence
 
-A campaign should pay for the strongest signal it can actually verify. Klipd offers four distinct arrangements. Each exposes a different dependency to the creator.
+A sponsor chooses one of four ways to verify work. Each relies on a different source of evidence.
 
 | Campaign basis | Evidence | Remaining dependency |
 |---|---|---|
@@ -70,6 +72,8 @@ A campaign should pay for the strongest signal it can actually verify. Klipd off
 | Attributed support | USDC received through a specific entry | Attribution may be coordinated |
 | Verified report | A contract checks a proof of source data | Platform and proof system |
 | Signed report | A named group attests to one report | Honesty of the signing threshold |
+
+![The policy checks facts by proof or threshold signatures before applying the reward formula.](docs/art/04-evidence.svg)
 
 ### Binding a report to a clip
 
@@ -83,15 +87,11 @@ The distinction matters for social data. [TikTok’s video query](https://develo
 
 The vault checks arithmetic, signatures and duplicate entries directly. A human panel may answer a narrower question, such as whether a clip contains an unauthorized copy of another creator’s edit. The sponsor must list permissible objections and identify the reviewers before anyone joins.
 
-### A clock for every objection
+![Delivery resolves by day nine. A separate performance process ends by day forty-two.](docs/art/05-timeline.svg)
 
-| Time from registration | Reference social campaign with review |
-|---|---|
-| Days 0–3 | Anyone can challenge eligibility with a bond and evidence. |
-| By day 9 | A delivery decision, including one appeal, becomes final. |
-| Days 30–33 | Submit a report for the defined observation period. |
-| Days 33–36 | Contest a positive performance claim on listed grounds. |
-| By day 42 | The rules determine the final bonus or pool weight. |
+The clock starts at registration. Anyone can challenge delivery in the first three days. The decision is final by day 9. For a performance bonus, the creator submits a report during days 30–33. Challenges to a positive claim close on day 36. The final bonus or pool weight is determined by day 42.
+
+### How a panel decides
 
 Four of five primary reviewers must agree on a ground to reject a claim. Anyone may fund one appeal. Five of seven separate reviewers must agree to reverse the decision. If either panel fails to reach its threshold, the prior result stands. Reviewers cannot choose a different recipient or invent a payment amount.
 
@@ -105,17 +105,17 @@ Deadlines determine outcomes. A participant or a paid caller still needs to subm
 
 An agency can find a funded campaign, recruit creators and earn a margin on the work it coordinates. It might provide training, editing tools, distribution, verification or access to local payment services. One agency can work across many sponsors without holding their deposits.
 
-### A disclosed margin
-
 A sponsor pays 2 USDC per thousand qualifying views. An agency offers creators 1.40 and retains 0.60. The creator signs the split before entering. The round must explicitly allow the 30% commission used in this example. The proposed default ceiling is 20%.
 
-| Qualifying views across eligible entries | Gross USDC | Creators | Agency |
+| Eligible views | Gross USDC | Creators | Agency |
 |---|---:|---:|---:|
 | 1,000 | 2.00 | 1.40 | 0.60 |
 | 100,000 | 200 | 140 | 60 |
 | 10 million | 20,000 | 14,000 | 6,000 |
 
 These figures assume sufficient funded capacity and no binding entry caps. The agency column is gross revenue before its costs. The vault pays each side directly and permits only one commission layer.
+
+![A two-USDC award splits into 1.40 for the creator and 0.60 for the agency.](docs/art/06-agency.svg)
 
 ### Buying a future bonus
 
@@ -125,11 +125,13 @@ The assignment is optional and requires separate consent. A buyer must account f
 
 ## 7. Following every USDC
 
-The sponsor funds the maximum rewards, a fee reserve and a separate budget for callers who complete settlement work. Proof production and professional monitoring may have their own quotes. The protocol charges its percentage only on awards actually earned.
+The sponsor funds rewards, a fee reserve and a budget for settlement work. Proof production and monitoring may cost extra. The protocol charges its fee only on earned awards.
 
 ### A round with unused capacity
 
 Of 100 available places, 90 register and 80 qualify for delivery. Seventy of those earn a 60 USDC bonus. The sponsor deposited 10,000 for awards, 600 for possible fees and 15 for settlement work.
+
+![The entire 10,615 USDC deposit is accounted for across four destinations.](docs/art/07-ledger.svg)
 
 | Destination | Calculation | USDC |
 |---|---|---:|
@@ -141,7 +143,7 @@ Of 100 available places, 90 register and 80 qualify for delivery. Seventy of tho
 
 ### Keeping the promise solvent
 
-At any moment, the vault must hold enough USDC to cover unallocated funds, reserved fees, unpaid credits, bonds and any remaining discounts. When the vault records an award, it reduces the available reward balance by exactly the amount it credits to recipients. A withdrawal reduces the recipient’s credit and the cash balance together.
+Vault assets must cover unallocated funds, fee reserves, unpaid credits, bonds and discounts. An award moves the same amount from the reward budget to recipient credits. A withdrawal reduces the credit and the cash balance together.
 
 > A vault can balance perfectly and still pay for a false report. Accounting and evidence require separate tests.
 
@@ -151,7 +153,9 @@ The proposed KLIPD token has a fixed supply and two uses. Holders can lock it to
 
 ### A decision a sponsor can price
 
-In the previous round, the gross fee is 348 USDC. The proposed maximum discount is 2% of the 5,800 earned, or 116 USDC. The remaining 232 goes to the protocol. At an illustrative quote of 10 KLIPD per USDC of discount, the sponsor would burn 1,160 KLIPD.
+In the previous round, the gross fee is 348 USDC. The proposed maximum discount is 2% of the 5,800 earned, or 116 USDC. The protocol receives at least 232. At an illustrative quote of 10 KLIPD per USDC of discount, the sponsor would burn 1,160 KLIPD.
+
+![The sponsor can burn 1,160 KLIPD for a 116 USDC discount or let it expire.](docs/art/08-discount.svg)
 
 | Cost per KLIPD | Cost of 1,160 tokens | Net saving before trading costs |
 |---|---:|---:|
@@ -167,19 +171,21 @@ At high market prices, sponsors may stop burning tokens. At low demand, there ma
 
 ## 9. Governance and scale
 
-The proposed DAO can allocate earned fees to security reviews, shared infrastructure and grants. It can change settings for future rounds within published limits. It cannot change a live round’s reviewer, reverse an award, spend campaign deposits or vote itself new tokens.
+The DAO can allocate earned fees to security reviews, infrastructure and grants. It can change settings for future rounds within published limits. It cannot change a live round’s reviewer, reverse an award, spend campaign deposits or vote itself new tokens.
 
-The design delays voting power for new locks, records historical voting weight and imposes a minimum 14-day execution delay. Concentrated ownership can still influence spending. The strongest limit on that influence is the set of actions the contracts never give the DAO.
+![Governance has authority over future policy and grants, never existing vault obligations.](docs/art/09-governance.svg)
+
+The design delays voting power for new locks, records historical voting weight and imposes a minimum 14-day execution delay. Concentrated ownership can still influence spending. The vault itself enforces the limits on what voters can change.
 
 ### Capacity has two costs
 
-One million registrations per month at five calls each averages about 1.93 calls per second. A deadline burst at twenty times that average would require about 38.6. These are workload estimates. Real limits depend on proof sizes, [Base fees](https://docs.base.org/specifications/transactions/network-fees), transaction capacity and how quickly reviewers can work.
+One million registrations in 30 days at five calls each average 1.93 calls per second. A deadline burst at twenty times that average would require about 38.6. These are workload estimates. Real limits depend on proof sizes, [Base fees](https://docs.base.org/specifications/transactions/network-fees), transaction capacity and how quickly reviewers can work.
 
 Capital may constrain the market first. One million simultaneous 100 USDC reservations require 100 million USDC of backing even if the average eventual award is only 10. Shorter rounds, smaller caps and prize pools reduce idle capital. Lending campaign funds would put the promise at risk.
 
-### What still has to be proved
+### What remains to prove
 
-The accompanying arithmetic model checks 50,000 simulated rounds. Live deployment still requires independent contract and proof audits, platform authorization, load testing, and legal review. [USDC issuer controls](https://www.circle.com/legal/usdc-terms) and network interruptions remain external risks.
+The accounting model checks 50,000 simulated rounds. Live deployment still requires independent contract and proof audits, platform authorization, load testing, and legal review. [USDC issuer controls](https://www.circle.com/legal/usdc-terms) and network interruptions remain external risks.
 
 The practical test is whether a sponsor and creator can settle the agreed work from a different application if Klipd itself goes offline.
 
