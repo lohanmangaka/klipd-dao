@@ -3,7 +3,7 @@
 **A permissionless market for short-form video rewards on Base**<br>
 Lohan Mangaka · White paper v0.1 · 11 December 2026
 
-[Read online](https://lohanmangaka.github.io/klipd-dao/) · [Download the PDF](https://github.com/lohanmangaka/klipd-dao/releases/download/v0.1/Klipd-DAO-Whitepaper.pdf) · [Read the Markdown](WHITEPAPER.md)
+[Read online](https://lohanmangaka.github.io/klipd-dao/) · [Download the PDF](https://lohanmangaka.github.io/klipd-dao/Klipd-DAO-Whitepaper.pdf) · [Read the Markdown](WHITEPAPER.md)
 
 A creator should know how much a sponsor has committed before spending hours on an edit. Klipd proposes funded USDC campaign slots, separate delivery and performance payments, and public deadlines for disputes and refunds.
 
