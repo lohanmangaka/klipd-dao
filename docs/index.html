@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Klipd DAO — White paper by Lohan Mangaka</title>
+<meta name="author" content="Lohan Mangaka">
+<meta name="description" content="A permissionless market for short-form video rewards on Base. Read the proposal for USDC campaign vaults, evidence, agency margins and governance.">
+<meta name="theme-color" content="#101d34">
+<link rel="stylesheet" href="paper.css">
+</head><body>
+<a class="skip" href="#s01">Skip to paper</a>
+<header id="top">
+<div class="wrap bar"><a class="brand" href="#top"><i aria-hidden="true"></i>Klipd DAO</a>
+<div><a href="https://github.com/lohanmangaka/klipd-dao">GitHub ↗</a><a class="button" href="Klipd-DAO-Whitepaper.pdf" download>Download PDF ↓</a></div></div>
+<div class="wrap cover">
+<div><div class="label">White paper v0.1 &nbsp; / &nbsp; Protocol proposal</div>
+<h1>Klipd DAO</h1><p>A permissionless market for short-form video rewards on Base</p>
+<div class="by"><b>Lohan Mangaka</b> &nbsp; · &nbsp; 11 December 2026</div></div>
+<div class="film" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+</div></header>
+<div class="wrap reading">
+<aside><nav aria-label="Table of contents"><div class="label">Contents</div>
+<a href="#s01"><small>01</small>The value of a funded promise</a><a href="#s02"><small>02</small>Funding a campaign</a><a href="#s03"><small>03</small>Paying for delivery and results</a><a href="#s04"><small>04</small>What counts as evidence</a><a href="#s05"><small>05</small>Resolving a disagreement</a><a href="#s06"><small>06</small>Campaign arbitrage and agencies</a><a href="#s07"><small>07</small>Following every USDC</a><a href="#s08"><small>08</small>Why a sponsor might use KLIPD</a><a href="#s09"><small>09</small>Governance and scale</a>
+<a class="extra" href="https://github.com/lohanmangaka/klipd-dao/blob/main/Klipd_Protocol_Base.md">Technical specification ↗</a>
+</nav></aside>
+<main><section id="s01"><h2><span>01</span>The value of a funded promise</h2><p>A creator spends an afternoon cutting a video for a campaign that pays 1 USDC per thousand views. By the time the clip qualifies, other creators have exhausted the budget. The rate was public. The creator’s share of the budget was never reserved.</p>
+<p>Klipd proposes a way to reserve that share before doing the work. A sponsor deposits USDC into a contract on Base. A creator reserves a funded slot, publishes an edit and earns a delivery payment. A second payment depends on a result measured under rules both parties can inspect in advance.</p>
+<blockquote>
+<p>A creator should be able to verify the maximum available reward, the evidence required and the last possible objection date before publishing a clip.</p>
+</blockquote>
+<h3>What the contract can guarantee</h3>
+<p>A vault can keep the sponsor from withdrawing committed funds. It can also prevent a creator from collecting twice. It cannot tell whether the person behind a video view was genuinely interested. That distinction shapes the design. Each campaign specifies how it measures a result and who can contest it.</p>
+<h3>What this paper proposes</h3>
+<p>Klipd combines independent campaign vaults, a market for verification work and limited token governance. The paper follows one campaign from funding to settlement, including what happens when a report never arrives. It describes a design under review. The contracts, social integrations and token have not been deployed as part of this publication.</p>
+</section><section id="s02"><h2><span>02</span>Funding a campaign</h2><p>A campaign consists of one or more funded rounds. Each round has its own vault with a fixed budget, admission period, evidence policy, payment formula and fee schedule. A sponsor adds capacity by opening another round. Existing creators keep the terms they accepted.</p>
+<h3>Two ways to allocate a budget</h3>
+<p><strong>Reserved awards.</strong> A sponsor funds 100 places at up to 100 USDC each. The vault sets aside 10,000 USDC for rewards. Every accepted place has enough backing even if all 100 creators reach the maximum.</p>
+<p><strong>Prize pool.</strong> A sponsor deposits a fixed prize and specifies a measure of performance. After all entries resolve, a creator with 8% of the qualifying weight earns 8% of the pool, subject to rounding. A single qualifying entrant could win the entire prize. Creators accept a variable rate in exchange for broader participation.</p>
+<h3>Who gets a place</h3>
+<p>Anyone can open a campaign. Open rounds can accept completed posts in transaction order or offer reservations before production. A short reservation can require a refundable bond. If the creator misses the publication deadline, anyone can release the place and apply the posted expiry terms.</p>
+<p>A sponsor can also issue invitations. Applications and limits must be visible before entry. An account limit can slow repeat submissions, but one person may control several accounts.</p>
+<blockquote>
+<p>A signed invitation alone does not reserve money. The creator checks the vault for a confirmed booking or registration.</p>
+</blockquote>
+</section><section id="s03"><h2><span>03</span>Paying for delivery and results</h2><p>Consider a reserved award with 20 USDC for a qualifying edit, plus 1 USDC per thousand qualifying views up to another 80 USDC. The contract calculates the two payments separately. The delivery payment becomes final after the applicable review window.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Result at the measurement deadline</th>
+<th style="text-align:right">Delivery</th>
+<th style="text-align:right">Bonus</th>
+<th style="text-align:right">Total USDC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delivery rejected</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Valid edit, no valid report</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">20</td>
+</tr>
+<tr>
+<td>9,000 qualifying views</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">29</td>
+</tr>
+<tr>
+<td>60,000 qualifying views</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">60</td>
+<td style="text-align:right">80</td>
+</tr>
+<tr>
+<td>150,000 qualifying views</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">80</td>
+<td style="text-align:right">100</td>
+</tr>
+</tbody>
+</table></div>
+<h3>What a correction costs</h3>
+<p>Suppose a clip shows 60,000 views in its first week. The platform later removes most of them. If the agreed final report shows 9,000 qualifying views, the creator earns 29 USDC. The sponsor does not have to recover a provisional payment from a wallet.</p>
+<p>A platform outage can also remove a legitimate bonus. The delivery fee gives the creator a way to price that risk. A sponsor offering zero delivery pay places the full measurement risk on the creator.</p>
+<h3>Closing the round</h3>
+<p>After each entry reaches a result, the vault records a balance for each recipient. Anyone can trigger payment to that address. One recipient’s failed transfer leaves other balances available. The sponsor can recover unused funds without waiting for creators to withdraw.</p>
+</section><section id="s04"><h2><span>04</span>What counts as evidence</h2><p>A campaign should pay for the strongest signal it can actually verify. Klipd offers four distinct arrangements. Each exposes a different dependency to the creator.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Campaign basis</th>
+<th>Evidence</th>
+<th>Remaining dependency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accepted edit</td>
+<td>Both parties sign a delivery receipt</td>
+<td>Client acceptance before signing</td>
+</tr>
+<tr>
+<td>Attributed support</td>
+<td>USDC received through a specific entry</td>
+<td>Attribution may be coordinated</td>
+</tr>
+<tr>
+<td>Verified report</td>
+<td>A contract checks a proof of source data</td>
+<td>Platform and proof system</td>
+</tr>
+<tr>
+<td>Signed report</td>
+<td>A named group attests to one report</td>
+<td>Honesty of the signing threshold</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Binding a report to a clip</h3>
+<p>A report binds the campaign, creator, platform account, post identifier, measurement period and metric. A valid report for one clip cannot be reused for a different one. A hash can commit to a file, but the contract still needs a verified proof or the required signatures before it can pay.</p>
+<p>The distinction matters for social data. <a href="https://developers.tiktok.com/docs/en/tiktok-api-v2-video-query">TikTok’s video query</a> can establish which videos belong to an authorized user. A view count alone cannot establish organic reach. <a href="https://developers.google.com/youtube/terms/developer-policies">YouTube’s developer policies</a> restrict how API clients use and retain data. Every integration needs permission for the particular reward rule it implements.</p>
+<blockquote>
+<p>A sponsor who wants measurable financial support can match 20% of actual USDC receipts. A clip that brings in 300 USDC earns 60, subject to the published cap.</p>
+</blockquote>
+</section><section id="s05"><h2><span>05</span>Resolving a disagreement</h2><p>The vault checks arithmetic, signatures and duplicate entries directly. A human panel may answer a narrower question, such as whether a clip contains an unauthorized copy of another creator’s edit. The sponsor must list permissible objections and identify the reviewers before anyone joins.</p>
+<h3>A clock for every objection</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Time from registration</th>
+<th>Reference social campaign with review</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Days 0–3</td>
+<td>Anyone can challenge eligibility with a bond and evidence.</td>
+</tr>
+<tr>
+<td>By day 9</td>
+<td>A delivery decision, including one appeal, becomes final.</td>
+</tr>
+<tr>
+<td>Days 30–33</td>
+<td>Submit a report for the defined observation period.</td>
+</tr>
+<tr>
+<td>Days 33–36</td>
+<td>Contest a positive performance claim on listed grounds.</td>
+</tr>
+<tr>
+<td>By day 42</td>
+<td>The rules determine the final bonus or pool weight.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Four of five primary reviewers must agree on a ground to reject a claim. Anyone may fund one appeal. Five of seven separate reviewers must agree to reverse the decision. If either panel fails to reach its threshold, the prior result stands. Reviewers cannot choose a different recipient or invent a payment amount.</p>
+<h3>The cost of human review</h3>
+<p>The challenger prepays review costs and posts a bond. A failed challenge transfers the bond to the creator. A successful challenge returns it to the challenger. For a small award, the cost may exceed the amount in question. Such rounds can use objective rules alone.</p>
+<p>Deadlines determine outcomes. A participant or a paid caller still needs to submit a transaction to record them. The design assumes the network is operating and someone is willing to call.</p>
+</section><section id="s06"><h2><span>06</span>Campaign arbitrage and agencies</h2><p>An agency can find a funded campaign, recruit creators and earn a margin on the work it coordinates. It might provide training, editing tools, distribution, verification or access to local payment services. One agency can work across many sponsors without holding their deposits.</p>
+<h3>A disclosed margin</h3>
+<p>A sponsor pays 2 USDC per thousand qualifying views. An agency offers creators 1.40 and retains 0.60. The creator signs the split before entering. The round must explicitly allow the 30% commission used in this example. The proposed default ceiling is 20%.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Qualifying views across eligible entries</th>
+<th style="text-align:right">Gross USDC</th>
+<th style="text-align:right">Creators</th>
+<th style="text-align:right">Agency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,000</td>
+<td style="text-align:right">2.00</td>
+<td style="text-align:right">1.40</td>
+<td style="text-align:right">0.60</td>
+</tr>
+<tr>
+<td>100,000</td>
+<td style="text-align:right">200</td>
+<td style="text-align:right">140</td>
+<td style="text-align:right">60</td>
+</tr>
+<tr>
+<td>10 million</td>
+<td style="text-align:right">20,000</td>
+<td style="text-align:right">14,000</td>
+<td style="text-align:right">6,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>These figures assume sufficient funded capacity and no binding entry caps. The agency column is gross revenue before its costs. The vault pays each side directly and permits only one commission layer.</p>
+<h3>Buying a future bonus</h3>
+<p>An agency may also pay a creator 30 USDC today for the right to the creator’s future net bonus. If that claim settles at 48, the buyer makes 18 before costs. If the bonus is zero, the buyer loses 30. The creator keeps the advance. The sponsor’s vault releases no money early.</p>
+<p>The assignment is optional and requires separate consent. A buyer must account for the possibility that a creator stops supplying evidence after receiving cash.</p>
+</section><section id="s07"><h2><span>07</span>Following every USDC</h2><p>The sponsor funds the maximum rewards, a fee reserve and a separate budget for callers who complete settlement work. Proof production and professional monitoring may have their own quotes. The protocol charges its percentage only on awards actually earned.</p>
+<h3>A round with unused capacity</h3>
+<p>Of 100 available places, 90 register and 80 qualify for delivery. Seventy of those earn a 60 USDC bonus. The sponsor deposited 10,000 for awards, 600 for possible fees and 15 for settlement work.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Destination</th>
+<th>Calculation</th>
+<th style="text-align:right">USDC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Creator and agency awards</td>
+<td>80 × 20 plus 70 × 60</td>
+<td style="text-align:right">5,800.00</td>
+</tr>
+<tr>
+<td>Settlement callers</td>
+<td>90 × 0.05 plus 80 × 0.10</td>
+<td style="text-align:right">12.50</td>
+</tr>
+<tr>
+<td>Gross protocol fee</td>
+<td>6% of 5,800</td>
+<td style="text-align:right">348.00</td>
+</tr>
+<tr>
+<td>Refund to sponsor</td>
+<td>Unused awards, fees and work</td>
+<td style="text-align:right">4,454.50</td>
+</tr>
+<tr>
+<td>Total accounted for</td>
+<td>Original deposit</td>
+<td style="text-align:right">10,615.00</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Keeping the promise solvent</h3>
+<p>At any moment, the vault must hold enough USDC to cover unallocated funds, reserved fees, unpaid credits, bonds and any remaining discounts. When the vault records an award, it reduces the available reward balance by exactly the amount it credits to recipients. A withdrawal reduces the recipient’s credit and the cash balance together.</p>
+<blockquote>
+<p>A vault can balance perfectly and still pay for a false report. Accounting and evidence require separate tests.</p>
+</blockquote>
+</section><section id="s08"><h2><span>08</span>Why a sponsor might use KLIPD</h2><p>The proposed KLIPD token has a fixed supply and two uses. Holders can lock it to vote on limited policy decisions. Sponsors can burn it to recover part of a fee they have already paid. A creator can earn and withdraw USDC without owning KLIPD.</p>
+<h3>A decision a sponsor can price</h3>
+<p>In the previous round, the gross fee is 348 USDC. The proposed maximum discount is 2% of the 5,800 earned, or 116 USDC. The remaining 232 goes to the protocol. At an illustrative quote of 10 KLIPD per USDC of discount, the sponsor would burn 1,160 KLIPD.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Cost per KLIPD</th>
+<th style="text-align:right">Cost of 1,160 tokens</th>
+<th style="text-align:right">Net saving before trading costs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.04 USDC</td>
+<td style="text-align:right">46.40 USDC</td>
+<td style="text-align:right">69.60 USDC</td>
+</tr>
+<tr>
+<td>0.10 USDC</td>
+<td style="text-align:right">116.00 USDC</td>
+<td style="text-align:right">Zero</td>
+</tr>
+<tr>
+<td>0.12 USDC</td>
+<td style="text-align:right">139.20 USDC</td>
+<td style="text-align:right">Skip the burn</td>
+</tr>
+</tbody>
+</table></div>
+<p>The vault fixes the quote at creation. For 30 days after closing, the sponsor can use some or all of the discount. Unused funds then become protocol fees. No exchange price feed or treasury trade is required.</p>
+<h3>Limits of the mechanism</h3>
+<p>At high market prices, sponsors may stop burning tokens. At low demand, there may be little reason to buy them. A finite supply also limits cumulative burns. The quote establishes a sponsor’s break-even point for one round. It provides no price floor, right to treasury assets or assurance of appreciation.</p>
+</section><section id="s09"><h2><span>09</span>Governance and scale</h2><p>The proposed DAO can allocate earned fees to security reviews, shared infrastructure and grants. It can change settings for future rounds within published limits. It cannot change a live round’s reviewer, reverse an award, spend campaign deposits or vote itself new tokens.</p>
+<p>The design delays voting power for new locks, records historical voting weight and imposes a minimum 14-day execution delay. Concentrated ownership can still influence spending. The strongest limit on that influence is the set of actions the contracts never give the DAO.</p>
+<h3>Capacity has two costs</h3>
+<p>One million registrations per month at five calls each averages about 1.93 calls per second. A deadline burst at twenty times that average would require about 38.6. These are workload estimates. Real limits depend on proof sizes, <a href="https://docs.base.org/specifications/transactions/network-fees">Base fees</a>, transaction capacity and how quickly reviewers can work.</p>
+<p>Capital may constrain the market first. One million simultaneous 100 USDC reservations require 100 million USDC of backing even if the average eventual award is only 10. Shorter rounds, smaller caps and prize pools reduce idle capital. Lending campaign funds would put the promise at risk.</p>
+<h3>What still has to be proved</h3>
+<p>The accompanying arithmetic model checks 50,000 simulated rounds. Live deployment still requires independent contract and proof audits, platform authorization, load testing, and legal review. <a href="https://www.circle.com/legal/usdc-terms">USDC issuer controls</a> and network interruptions remain external risks.</p>
+<p>The practical test is whether a sponsor and creator can settle the agreed work from a different application if Klipd itself goes offline.</p>
+<p><a href="https://github.com/lohanmangaka/klipd-dao/blob/main/Klipd_Protocol_Base.md">Technical specification</a> · <a href="https://github.com/lohanmangaka/klipd-dao/blob/main/Klipd_Accounting_Checks.py">Accounting model</a></p>
+</section></main></div>
+<footer><div class="wrap bar"><span>© 2026 Lohan Mangaka · <a href="https://github.com/lohanmangaka/klipd-dao/blob/main/LICENSE">MIT License</a></span><a href="#top">Back to top ↑</a></div></footer>
+</body></html>

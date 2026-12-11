@@ -1,0 +1,82 @@
+:root {
+  --ink: #101d34;
+  --slate: #455c75;
+  --blue: #1b4ed1;
+  --mint: #93f4dd;
+  --rule: #dae2ef;
+  font: 16px/1.55 system-ui, sans-serif;
+  color: var(--ink);
+}
+* {box-sizing: border-box}
+body {margin: 0}
+a {color: var(--blue); text-underline-offset: .18em}
+a:hover {text-decoration-thickness: 2px}
+a:focus-visible {outline: 3px solid #5384ff; outline-offset: 5px}
+.skip {position: absolute; top: -100px; background: white; padding: 1rem}
+.skip:focus {top: 0}
+.wrap {width: min(1120px, 89%); margin: auto}
+header, footer {background: var(--ink); color: white}
+.bar {display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: .9rem; padding: 23px 0}
+header .bar {border-bottom: 1px solid #ffffff35}
+.bar a {color: inherit; text-decoration: none}
+.bar a:hover {text-decoration: underline}
+a.brand {display: inline-flex; align-items: center; gap: 12px; font-size: 1.12rem; font-weight: 740; letter-spacing: -.04em}
+.brand i {background: var(--mint); height: 22px; width: 6px; margin: 0 3px 0 19px; box-shadow: -8px 0 #4f82ff,-16px 0 #2459dd; transform: skew(-20deg)}
+a.button {display: inline-block; margin-left: 24px; color: var(--ink); background: var(--mint); font-weight: 640; padding: 10px 16px; border-radius: 5px}
+.cover {display: flex; gap: 2rem; justify-content: space-between; align-items: center; padding: clamp(56px,7vw,102px) 0}
+.label {text-transform: uppercase; font-size: .74rem; font-weight: 730; letter-spacing: .12em; color: var(--mint)}
+h1 {font-size: clamp(3.25rem,7vw,6.5rem); line-height: 1; letter-spacing: -.065em; margin: 22px 0}
+.cover p {font: clamp(1.42rem,2.1vw,2rem)/1.35 Georgia,serif; margin: 0 0 38px; max-width: 30rem}
+.by {font-size: .93rem; color: #c7d4e9}
+.by b {color: white}
+.film {display: flex; gap: 2.5%; width: 34%; margin-right: 4%; aspect-ratio: 1.56; transform: skew(-21deg)}
+.film i {flex: 1; background: #203c74; position: relative}
+.film i:nth-child(2){background: #2553ab}
+.film i:nth-child(3){background: #2459dd}
+.film i:nth-child(4){background: #4f82ff}
+.film i:last-child {background: var(--mint)}
+.film i:before, .film i:after {content: ''; position: absolute; background: repeating-linear-gradient(90deg, var(--ink) 0 14%,transparent 14% 20%); top: 4%; left: 10%; width: 85%; height: 3.2%}
+.film i:after {top:auto; bottom:4%}
+.reading {display:grid; grid-template-columns: 245px minmax(0,730px); justify-content: space-between; gap: 5%; padding: 58px 0 80px}
+nav {position: sticky; top: 32px; max-height: calc(100vh - 64px); overflow: auto; padding: 6px}
+nav .label {color: var(--blue); margin-bottom: 16px}
+nav a {display:flex; gap: 10px; font-size: .88rem; line-height: 1.45; color: var(--slate); text-decoration: none; padding: 8px 0}
+nav small {color: var(--blue); line-height: 1.7; font-variant-numeric: tabular-nums}
+nav a:hover {text-decoration: underline; color: var(--blue)}
+nav .extra {border-top: 1px solid var(--rule); padding-top: 20px; margin-top: 18px; font-weight: 650}
+main {min-width:0; font: 1.18rem/1.73 Georgia,serif}
+section {scroll-margin-top: 28px}
+section+section {margin-top: 56px; border-top: 1px solid var(--rule); padding-top: 45px}
+h2,h3 {font-family: system-ui,sans-serif; letter-spacing: -.035em; line-height: 1.19}
+h2 {font-size: clamp(1.75rem,3.1vw,2.45rem); margin: 0 0 26px}
+h2 span {display: block; font-size: 1rem; color: var(--blue); margin-bottom: 12px}
+h3 {font-size: 1.27rem; margin: 34px 0 10px}
+p {margin: 0 0 20px}
+blockquote {padding: 24px; font: 620 1.08rem/1.6 system-ui,sans-serif; margin: 30px 0; background: #e1f9f4; border-left: 3px solid #20917d}
+blockquote p {margin:0}
+.table {overflow: auto; margin: 28px 0}
+table {border-collapse: collapse; width: 100%; font: .94rem/1.55 system-ui,sans-serif; font-variant-numeric: tabular-nums}
+th,td {text-align:left; padding: 14px 13px}
+th {background: var(--ink); color: white}
+tr {background: #edf3fb}
+tr:nth-child(even) {background: #f7f9fc}
+footer .bar {padding: 34px 0}
+@media(max-width: 900px) {
+  .reading {display:block; padding-top: 30px}
+  nav {position: static; max-height: none; margin-bottom: 45px}
+  .film {width: 28%}
+  .cover p {max-width: 24rem}
+}
+@media(max-width: 680px) {
+  .film {display:none}
+  .bar {font-size: .8rem}
+  .bar .brand {font-size: .98rem}
+  a.button {margin-left: 10px; padding: 8px 10px}
+  main {font-size: 1.1rem}
+  .by {font-size: .86rem}
+  table {font-size: .8rem}
+  th, td {padding: 10px 7px; overflow-wrap: anywhere}
+  footer .bar {flex-wrap: wrap}
+}
+@media(max-width: 400px) {header .bar div a:first-child {display:none}}
+@media print {nav,footer,.bar,.film,.skip {display: none} .reading,.cover {display: block; padding: 0} header,.label,.by,.by b,th {color:black} section+section {break-before:page} table,blockquote {break-inside:avoid}}
