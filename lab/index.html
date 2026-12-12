@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Klipd DAO · Local lab</title>
+  <link rel="icon" href="/logo.svg">
+  <link rel="stylesheet" href="/lab.css">
+  <script src="/lab.js" defer></script>
+</head>
+<body>
+  <header><div><img src="/logo.svg" alt=""> Klipd DAO</div><span>Hardhat · 31337</span></header>
+  <main>
+    <section class="intro"><div><p class="tag">LOCAL TEST NETWORK</p><h1>Campaign lab</h1>
+    <p>Run a funded round, then vote on a treasury grant. All funds, signatures and social data are simulated.</p></div>
+    <button id="reset" class="ghost">Reset chain</button></section>
+    <div class="layout">
+      <div>
+        <section class="card">
+          <div id="steps"></div>
+          <p class="tag" id="stage"></p><h2 id="title">Reading the chain…</h2>
+          <p id="description"></p>
+          <div id="commission" hidden><label>Agency commission (%)<input id="cut" type="number" value="20" min="0" max="30" step="1"></label></div>
+          <div id="measure" hidden><label>Qualifying views<input id="views" type="number" value="60000" min="0" max="1000000000" step="1"></label>
+          <label class="check"><input type="checkbox" id="missing"> Simulate a missing report</label></div>
+          <div id="discount" hidden><label class="check"><input type="checkbox" id="burn" checked> Burn local KLIPD for the discount</label></div>
+          <div id="ballot" hidden><label class="check"><input type="checkbox" id="yes" checked> Vote in favor of the grant</label></div>
+          <button id="action" disabled>Connecting…</button>
+          <p id="feedback" role="status"></p>
+        </section>
+        <section class="card"><h2>Transactions</h2><p>Latest first · Execution gas only</p><div id="history"></div></section>
+      </div>
+      <div>
+        <section class="card"><p class="tag">VAULT BALANCE · MOCK USDC</p><div id="amount">0.00</div>
+          <div id="ledger"></div><h3 id="credits">Available credits</h3><div id="shares"></div>
+          <h3>Governance</h3><div id="treasury"></div></section>
+        <section class="card details"><h2>Local chain</h2><div id="contracts"></div></section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

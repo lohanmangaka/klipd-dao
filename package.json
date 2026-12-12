@@ -1,0 +1,32 @@
+{
+  "name": "klipd-dao",
+  "version": "0.3.0-dev",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "compile": "node scripts/compile.js",
+    "test": "npm run compile && node --test --test-concurrency=1 test/*.test.js",
+    "demo": "npm run compile && node scripts/demo.js",
+    "node": "hardhat node --network hardhat --hostname 127.0.0.1",
+    "local": "npm run compile && node scripts/deploy-local.js",
+    "exercise": "node scripts/exercise.js",
+    "lab": "npm run compile && node scripts/lab.js"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.6.1",
+    "ethers": "6.17.0"
+  },
+  "devDependencies": {
+    "hardhat": "3.13.0",
+    "solc": "0.8.39"
+  },
+  "overrides": {
+    "ws": "8.23.2",
+    "tmp": "0.2.7",
+    "zod": "4.6.7"
+  }
+}

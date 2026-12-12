@@ -9,7 +9,21 @@ Lohan Mangaka · Illustrated white paper v0.2 · 11 December 2026
 
 A creator should know how much a sponsor has committed before spending hours on an edit. Klipd proposes funded USDC campaign slots, separate delivery and performance payments, and public deadlines for disputes and refunds.
 
-**Status — design proposal.** This repository contains the white paper, technical specification and an accounting model. It provides no live contracts, token sale, audited social integrations or deposit address.
+**Status — local testing only.** The Solidity implementation and interactive Hardhat lab are available for review. This is unaudited software with simulated social data. There is no public deployment, token sale or deposit address.
+
+## Run the local DAO
+
+Use Node.js 22.22.1 with npm. No wallet, API key or real funds are required.
+
+```sh
+npm ci --ignore-scripts
+npm test
+npm run lab
+```
+
+Open [the local campaign lab](http://127.0.0.1:4173) after startup. Choose a commission, report views or simulate missing data, collect USDC credits, then vote on a treasury grant. The lab advances a private Hardhat clock. Stop with Ctrl+C.
+
+[Implementation, test commands and release risks](IMPLEMENTATION.md) · [Solidity source](contracts/) · [Tests](test/) · [Continuous integration](https://github.com/lohanmangaka/klipd-dao/actions/workflows/protocol.yml)
 
 ## Explore the design
 
