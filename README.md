@@ -25,6 +25,12 @@ Open [the local campaign lab](http://127.0.0.1:4173) after startup. Choose a com
 
 [Implementation, test commands and release risks](IMPLEMENTATION.md) · [Solidity source](contracts/) · [Tests](test/) · [Continuous integration](https://github.com/lohanmangaka/klipd-dao/actions/workflows/protocol.yml)
 
+## Review campaign activity
+
+The lab offers separate Instagram Reels, YouTube Shorts and TikTok One policies. Try **One-minute spike then flat** and compare it with **Viral spike with continued growth**. A signed warning is a review lead. It cannot change a payout. Try a signed correction before finalization or recover a missing report.
+
+Run `npm run oracle -- --example` for a synthetic CLI example. See [oracle rules, timing and limitations](ORACLE.md), [source readers](oracle/readers.js) and [onchain tests](test/analytics.test.js). No live credentials are needed for the lab.
+
 ## Explore the design
 
 | Question | Read |

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.39;
 
-import {Credits, Cash, Mode, Terms} from "./Protocol.sol";
+import {Credits, Cash, Mode, Terms, reportDeadline} from "./Protocol.sol";
 import {RoundFactory} from "./RoundFactory.sol";
 import {RoundVault} from "./RoundVault.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
@@ -34,7 +34,7 @@ contract ProofOrders is Credits {
             e.start != 0 && block.timestamp < e.start + 30 days, "entry");
         funded += amount;
         usdc.move(msg.sender,address(this),amount);
-        orders[++count] = Order(vault,entryId,msg.sender,worker,e.start + 33 days,amount);
+        orders[++count] = Order(vault,entryId,msg.sender,worker,reportDeadline(t.mode,e.start),amount);
         emit Posted(count,address(vault),entryId,worker,amount);
     }
 

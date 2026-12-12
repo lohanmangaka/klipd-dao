@@ -15,6 +15,7 @@
     "local": "npm run compile && node scripts/deploy-local.js",
     "exercise": "node scripts/exercise.js",
     "sweep": "node scripts/sweep-local.js",
+    "oracle": "node scripts/analyze.js",
     "lab": "npm run compile && node scripts/lab.js"
   },
   "dependencies": {

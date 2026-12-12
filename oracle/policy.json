@@ -1,0 +1,16 @@
+{
+  "version": "klipd-analytics-v1",
+  "profiles": {
+    "4": "instagram.reels.views.organic.instagram-only",
+    "5": "youtube.shorts.engagedViews.swipe",
+    "6": "tiktok-one.project.organic-video-views.non-spark"
+  },
+  "cutoffDays": 40,
+  "burst": { "minViews": 100000, "seconds": 60, "flatSeconds": 900, "maxGapSeconds": 60 },
+  "engagement": { "numerator": ["likes", "comments", "shares"], "minimumViews": 10000, "belowBps": 50 },
+  "viewLoss": { "minimum": 1000, "bps": 1000 },
+  "interactionLoss": { "minimum": 100, "bps": 2500 },
+  "flags": { "BURST_STOP": 1, "LOW_ENGAGEMENT": 2, "VIEW_DROP": 4, "INTERACTION_DROP": 8, "NO_MINUTE_WINDOW": 16, "NO_ENGAGEMENT_TEST": 32 },
+  "action": "review-only",
+  "seriesLimit": 60000
+}

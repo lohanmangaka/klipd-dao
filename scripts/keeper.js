@@ -43,7 +43,8 @@ export async function sweep({provider,keeper,factory,court,orders}, fromBlock=0)
     const {key,vault,entry,bonus}=log.args;
     if ((await court.cases(key)).settled) continue;
     const e=await at("RoundVault",vault,keeper).entry(entry);
-    const start=e.start+(bonus?33n*86400n:0n);
+    const mode=(await at("RoundVault",vault,keeper).terms()).mode;
+    const start=e.start+(bonus?(mode>=4n?40n:33n)*86400n:0n);
     if ((await court.result(vault,entry,bonus,start)).due<=head.timestamp) await send(court,"settle",key);
   }
   for await (const log of history(orders,"Posted",fromBlock,head.number)) {

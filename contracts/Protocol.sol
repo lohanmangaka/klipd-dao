@@ -6,7 +6,12 @@ import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol
 import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 import {SignatureChecker} from "@openzeppelin/contracts/utils/cryptography/SignatureChecker.sol";
 
-enum Mode { Receipt, Support, Signed, Proof }
+enum Mode { Receipt, Support, Signed, Proof, Reels, Shorts, TikTokOne }
+
+// The new modes reserve a correction interval before the ordinary bonus court opens.
+function reportDeadline(Mode mode, uint48 start) pure returns (uint48) {
+    return start + (mode >= Mode.Reels ? uint48(40 days) : uint48(33 days));
+}
 
 struct Terms {
     bytes32 series;

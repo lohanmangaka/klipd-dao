@@ -20,9 +20,18 @@
           <div id="steps"></div>
           <p class="tag" id="stage"></p><h2 id="title">Reading the chain…</h2>
           <p id="description"></p>
-          <div id="commission" hidden><label>Agency commission (%)<input id="cut" type="number" value="20" min="0" max="30" step="1"></label></div>
-          <div id="measure" hidden><label>Qualifying views<input id="views" type="number" value="60000" min="0" max="1000000000" step="1"></label>
+          <div id="commission" hidden>
+          <label>Measurement policy<select id="source"><option value="4">Instagram Reels · organic plays</option><option value="5">YouTube Shorts · engaged swipe views</option><option value="6">TikTok One · non-Spark project views</option></select></label>
+          <p class="hint">Review only · 100k in a minute then 15 minutes flat, engagement below 0.5% at 10k+ views, or a large counter drop. Signed corrections close on day 40.</p><label>Agency commission (%)<input id="cut" type="number" value="20" min="0" max="30" step="1"></label></div>
+          <div id="measure" hidden>
+          <label>Simulated activity<select id="pattern"><option value="steady">Steady growth</option><option value="stop">One-minute spike then flat</option><option value="viral">Viral spike with continued growth</option><option value="drop">Counter correction</option><option value="unavailable">No diagnostic series</option></select></label>
+          <label>Eligible views<input id="views" type="number" value="60000" min="0" max="1000000000" step="1"></label>
+          <label>Likes + comments + shares<input id="events" type="number" min="0" max="3000000000" value="1200" step="1"></label>
+          <p class="hint">This demo uses aligned simulated counters. Real sources may lack minute resolution or comparable interactions.</p>
           <label class="check"><input type="checkbox" id="missing"> Simulate a missing report</label></div>
+          <div id="analysis" hidden aria-live="polite"><h3 id="outcome"></h3><div id="series"></div><div id="signals"></div></div>
+          <div id="correction" hidden><label class="check"><input type="checkbox" id="correct"> Request a signed correction</label>
+          <label>Corrected eligible views<input type="number" id="revised" min="0" max="1000000000" value="60000" step="1" disabled></label></div>
           <div id="discount" hidden><label class="check"><input type="checkbox" id="burn" checked> Burn local KLIPD for the discount</label></div>
           <div id="ballot" hidden><label class="check"><input type="checkbox" id="yes" checked> Vote in favor of the grant</label></div>
           <button id="action" disabled>Connecting…</button>

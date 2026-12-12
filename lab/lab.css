@@ -41,3 +41,12 @@ code{font-size:.74rem;overflow-wrap:anywhere;color:#b2cfbd}
 #history article{border-bottom:1px solid var(--edge);padding-bottom:12px}
 #history code{font-size:.7rem}
 @media(max-width:750px){.layout{display:flex;flex-direction:column;gap:0}.intro{align-items:start;flex-direction:column;margin:30px 0 16px}.ghost{padding:8px 12px}.card{border-radius:14px}}
+select{display:block;padding:11px 8px;background:#090e0b;color:#f4fff7;font:inherit;border:1px solid #3c5041;border-radius:9px;width:100%;margin-top:7px}
+.hint,#signals p{font-size:.85rem;line-height:1.45;margin-top:9px}
+#series svg{max-width:100%;display:block;margin:12px 0}
+#analysis{border-top:1px solid var(--edge);margin-top:20px}
+#analysis .review{color:#ffc67e}
+#signals code{display:block;margin:5px 0 8px}
+#signals .row{font-size:.8rem}
+#steps i{min-width:0}
+input:disabled,select:disabled{opacity:.45}

@@ -30,6 +30,10 @@ contract ReviewCourt is Credits, EIP712 {
     }
     mapping(bytes32 => Case) public cases;
     mapping(bytes32 => mapping(uint8 => uint8)) public counts;
+    // Advisory metadata, never read by result(), settle() or the allocation path.
+    struct Signal { uint48 observed; uint48 revision; uint8 flags; bytes32 root; }
+    mapping(address => mapping(uint256 => Signal)) public signals;
+    event SignalRecorded(address indexed vault, uint256 indexed entry, uint48 revision, uint8 flags, bytes32 root);
     event Opened(bytes32 indexed key, address indexed vault, uint256 indexed entry, bool bonus, address challenger, uint48 cutoff);
     event Evidence(bytes32 indexed key, address indexed author, uint8 reason, bytes32 commitment, bytes32 root);
     event Ballot(bytes32 indexed key, address indexed reviewer, bool reverseOrReject, uint8 reason, bytes32 rationale);
@@ -61,7 +65,7 @@ contract ReviewCourt is Credits, EIP712 {
         uint256 used;
         for (uint256 i; i < 17; ++i) {
             address key = i < 5 ? r.operators[i] : r.panel[i-5];
-            if (i < 5 ? mode != Mode.Signed : !reviewed) {
+            if (i < 5 ? (mode != Mode.Signed && mode < Mode.Reels) : !reviewed) {
                 if (key != address(0)) revert BadPolicy();
                 continue;
             }
@@ -77,6 +81,33 @@ contract ReviewCourt is Credits, EIP712 {
     }
 
     function checkFact(bytes32 fact, bytes calldata proof) external view {
+        _check(fact,proof);
+    }
+
+    /// @dev The calling vault computed fact with evidence inside its signed observation.
+    /// The prefix is canonical ABI (revision, flags, root). A quorum attests the
+    /// source revision and analysis. No social credentials or series are required here.
+    function checkAnalytics(uint256 id, bytes32 fact, bytes32 evidence, bytes calldata proof,
+        Mode mode, uint48 start, uint48 observed) external {
+        if (proof.length != 356 || keccak256(proof[:96]) != evidence) revert BadPolicy();
+        (uint48 revision, uint8 flags, bytes32 root) = abi.decode(proof[:96],(uint48,uint8,bytes32));
+        Signal storage old = signals[msg.sender][id];
+        uint48 lower = start + (mode == Mode.Reels ? uint48(32 days) :
+            mode == Mode.Shorts ? uint48(34 days) : uint48(37 days));
+        // Lifetime counters must refer to the same sample on every correction.
+        if (root == 0 || flags > 63 || (flags & 17) == 17 || (flags & 34) == 34 ||
+            observed < lower ||
+            observed >= (mode == Mode.Shorts ? start + 39 days : lower + 1 days) ||
+            revision < observed || revision > block.timestamp || revision <= old.revision ||
+            (old.observed != 0 && (observed < old.observed || (mode != Mode.Shorts && observed != old.observed)))) {
+            revert BadPolicy();
+        }
+        _check(fact,proof[96:]);
+        signals[msg.sender][id] = Signal(observed,revision,flags,root);
+        emit SignalRecorded(msg.sender,id,revision,flags,root);
+    }
+
+    function _check(bytes32 fact, bytes calldata proof) private view {
         Rules storage r = policies[msg.sender];
         if (r.adapter != address(0)) {
             address target = r.adapter;

@@ -12,6 +12,8 @@ import {ReviewCourt} from "./ReviewCourt.sol";
 
 contract RoundFactory is ReentrancyGuard {
     using Cash for IERC20;
+    // keccak256 of the UTF-8 JSON.stringify representation of oracle/policy.json.
+    bytes32 public constant ANALYTICS_POLICY = 0x3a08b31cd2c2cc818c209c69db6d00460fd4493740ee2f426b8c2b479671085f;
     IERC20 public immutable usdc;
     KlipdDAO public immutable dao;
     ReviewCourt public immutable court;
@@ -40,6 +42,7 @@ contract RoundFactory is ReentrancyGuard {
             t.budget == 0 || t.budget > 10_000_000e6 || t.seats == 0 || t.seats > 100_000 ||
             t.accountLimit == 0 || t.accountLimit > t.seats || t.commission > 3000 ||
             t.agencyLimit > t.seats || (t.agencyLimit == 0) != (t.commission == 0)) revert InvalidTerms();
+        if (t.mode >= Mode.Reels && (t.policy != ANALYTICS_POLICY || t.pool || t.delivery == t.cap)) revert InvalidTerms();
         if (t.pool) {
             if (t.mode < Mode.Signed || t.cap != 0 || t.delivery != 0 || t.rate != 0 || t.maxWeight == 0 ||
                 t.advance || t.matchBps != 0) revert InvalidTerms();

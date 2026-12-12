@@ -5,7 +5,7 @@ import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {EIP712} from "@openzeppelin/contracts/utils/cryptography/EIP712.sol";
 import {MerkleProof} from "@openzeppelin/contracts/utils/cryptography/MerkleProof.sol";
 import {Math} from "@openzeppelin/contracts/utils/math/Math.sol";
-import {Mode, Terms, Route, Intent, Fact, Advance, Credits, Cash, Sign} from "./Protocol.sol";
+import {reportDeadline, Mode, Terms, Route, Intent, Fact, Advance, Credits, Cash, Sign} from "./Protocol.sol";
 import {KLIPD, Fees} from "./Governance.sol";
 import {ReviewCourt} from "./ReviewCourt.sol";
 
@@ -77,6 +77,8 @@ contract RoundVault is Credits, EIP712 {
     event Booked(uint256 indexed seat, bytes32 indexed account, address payer, uint48 until);
     event BookingExpired(uint256 indexed seat);
     event Registered(uint256 indexed id, address indexed creator, bytes32 indexed post, bytes32 artifact, address agency, uint16 cut);
+    mapping(uint256 => bytes32) public correction;
+    event CorrectionRequested(uint256 indexed id, bytes32 commitment);
     event ReportAccepted(uint256 indexed id, bytes32 digest, uint64 units, address worker);
     event Supported(uint256 indexed id, address indexed from, uint256 amount);
     event DeliveryResolved(uint256 indexed id, bool valid);
@@ -263,20 +265,38 @@ contract RoundVault is Credits, EIP712 {
         return keccak256(abi.encode("measurement",id,e.post,e.route.creator,e.route.account,e.start));
     }
 
+    /// @notice A creator can request another reading, including for missing or zero reports.
+    /// This never extends the clock or assigns value without operator signatures.
+    function requestCorrection(uint256 id, bytes32 commitment) external {
+        Entry storage e = entries[id];
+        if (config.mode < Mode.Reels || e.route.creator != msg.sender || e.done || commitment == 0 ||
+            correction[id] != 0 || block.timestamp < e.start + 30 days ||
+            block.timestamp >= reportDeadline(config.mode,e.start)) revert Unavailable();
+        correction[id] = commitment;
+        emit CorrectionRequested(id,commitment);
+    }
+
     function report(uint256 id, Fact calldata f, bytes calldata proof) external nonReentrant {
         Entry storage e = entries[id];
         if (config.mode < Mode.Signed || e.start == 0 || e.done) revert Unavailable();
         if (!e.delivered) _delivery(id,e);
-        if (e.done || block.timestamp >= e.start + 33 days || f.observed < e.start + 30 days ||
-            f.observed >= e.start + 31 days || f.observed > block.timestamp || f.expiry <= block.timestamp ||
+        bool analytics = config.mode >= Mode.Reels;
+        if (e.done || block.timestamp >= reportDeadline(config.mode,e.start) ||
+            f.observed > block.timestamp || f.expiry <= block.timestamp ||
             f.evidence == 0 || f.published != e.published || f.worker == address(0) || (!f.valid && f.units != 0)) {
             revert InvalidEvidence();
         }
         bytes32 digest = factDigest(reportContext(id),f);
-        court.checkFact(digest,proof);
+        if (analytics) {
+            if (!f.valid) revert InvalidEvidence();
+            court.checkAnalytics(id,digest,f.evidence,proof,config.mode,e.start,f.observed);
+        } else {
+            if (f.observed < e.start + 30 days || f.observed >= e.start + 31 days) revert InvalidEvidence();
+            court.checkFact(digest,proof);
+        }
         if (firstReport[id].submitted == 0) {
             firstReport[id] = Report(f.worker,digest,uint48(block.timestamp));
-        } else if (e.units <= f.units) revert Unavailable();
+        } else if (!analytics && e.units <= f.units) revert Unavailable();
         e.units = f.units;
         emit ReportAccepted(id,digest,f.units,f.worker);
     }
@@ -315,7 +335,7 @@ contract RoundVault is Credits, EIP712 {
         if (e.start == 0 || e.done || (bonus ? !e.delivered || e.units == 0 || e.units < config.minimum : e.delivered)) {
             revert Unavailable();
         }
-        return (bonus ? e.start + 33 days : e.start,e.route.creator);
+        return (bonus ? reportDeadline(config.mode,e.start) : e.start,e.route.creator);
     }
 
     function _cut(uint256 amount, uint16 bps) private pure returns (uint256) { return amount * bps / 10_000; }
@@ -370,8 +390,8 @@ contract RoundVault is Credits, EIP712 {
         if (e.start == 0 || e.done) revert Unavailable();
         if (!e.delivered) return court.result(address(this),id,false,e.start);
         if (config.mode == Mode.Support) return (e.start + 30 days,false);
-        if (e.units == 0 || e.units < config.minimum) return (e.start + 33 days,false);
-        return court.result(address(this),id,true,e.start + 33 days);
+        if (e.units == 0 || e.units < config.minimum) return (reportDeadline(config.mode,e.start),false);
+        return court.result(address(this),id,true,reportDeadline(config.mode,e.start));
     }
 
     function finish(uint256 id) external nonReentrant {

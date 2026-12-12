@@ -2,7 +2,11 @@
 import http from "node:http";
 import {readFileSync} from "node:fs";
 import {formatUnits,id,ZeroAddress} from "ethers";
-import {localChain,stack,mine,signRound,openRound,testKeys,intent,now,jump,admission,measure,usd,klip,day} from "./chain.js";
+import {localChain,stack,mine,signRound,openRound,testKeys,intent,now,jump,admission,keySign,usd,klip,day} from "./chain.js";
+
+import {policyHash,firstDay,identity,prepareReport,assembleProof} from "../oracle/reports.js";
+import {samplePacket} from "./fixtures.js";
+import {reviewQueue} from "../oracle/queue.js";
 
 const chain=await localChain();
 const ctx=await stack(chain);
@@ -12,7 +16,7 @@ const actors={Creator:creator.address,Agency:agency.address,Sponsor:sponsor.addr
 const fmt=n=>formatUnits(n,6);
 const stamp=async()=>now(provider);
 const host="127.0.0.1:4173";
-const keys=testKeys(5);
+const keys=testKeys(5),panel=testKeys(12);
 let session,round,creatorCut,baseline;
 async function fresh(){
   if(baseline!==undefined) await provider.send("evm_revert",[baseline]);
@@ -43,29 +47,62 @@ function log(label,receipt){
   session.events.unshift({label,hash:receipt.hash,gas:Number(receipt.gasUsed),block:receipt.blockNumber});
 }
 async function tx(label,submission){log(label,await mine(submission));}
+async function record(views,pattern,events) {
+  if(pattern==="unavailable")events=null;
+  if(!Number.isSafeInteger(views)||views<0||views>1e9||
+     (events!=null&&(!Number.isSafeInteger(events)||events<0||events>3e9)))throw Error("Check the simulated counts.");
+  const v=round.vault;
+  const packet=samplePacket(session.mode,session.start,views,{pattern,events,revision:await stamp()});
+  const reading=await prepareReport(v,1,packet,keeper.address);
+  const signatures=keys.slice(0,4).map(k=>keySign(k,reading.digest));
+  const proof=assembleProof(reading,signatures,keys.map(k=>k.address));
+  await tx("Four operators signed "+views.toLocaleString("en-US")+" eligible units",v.report(1,reading.fact,proof));
+  const signal=await ctx.court.signals(v.target,1);
+  if(signal.root!==reading.root||Number(signal.flags)!==reading.diagnostics.flags)throw Error("Signal mismatch");
+  session.analysis={...reading.diagnostics,views,revision:Number(signal.revision),
+    points:packet.series?.points.map(p=>p.views)??[],root:signal.root};
+  session.inQueue=(await reviewQueue(v,ctx.court)).items.some(item=>item.review);
+}
 const stepActions=[
-  async ({cut})=>{
+  async ({cut,mode})=>{
+    if(![4,5,6].includes(mode))throw Error("Select a platform.");
+    session.mode=mode;
     if(!Number.isInteger(cut)||cut<0||cut>30)throw Error("Commission must be between 0 and 30.");
     creatorCut=cut*100;
-    round=await openRound(ctx,{mode:2,delivery:usd(20),rate:usd(1),tipMeasure:usd("0.1"),commission:3000},
-      {operators:keys.map(k=>k.address)},keys);
+    round=await openRound(ctx,{mode,policy:policyHash,delivery:usd(20),rate:usd(1),tipMeasure:usd("0.1"),commission:3000},
+      {operators:keys.map(k=>k.address),panel:panel.map(p=>p.address),bonusReasons:1,
+       challengeBond:usd(3),initialFee:usd(5),appealFee:usd(7)},[...keys,...panel]);
     log("Round funded with "+fmt(round.funding)+" USDC",round.receipt);
     session.cut=cut;
   },
   async ()=>{
     const v=round.vault, o=intent(creator.address,round.t,1,creatorCut?agency.address:ZeroAddress,creatorCut);
+    const ids=identity(session.mode,"1234","1001");
+    o.post=ids.post;
+    o.route.account=ids.account;
     const consent=await signRound(creator,v,"Entry",o);
     const route=creatorCut?await signRound(agency,v,"Entry",o):"0x";
     await tx("Edit accepted and delivery earned",v.connect(keeper).register(o,consent,route,[],
       ...await admission(ctx,round,o,keys.slice(0,4))));
   },
-  async ({views,missing})=>{
-    if(!Number.isSafeInteger(views)||views<0||views>1000000000)throw Error("Use 0 to 1 billion whole views.");
-    const v=round.vault,start=Number((await v.entry(1)).start);
-    await jump(provider,start+30*day);
-    if(!missing)await tx("Report accepted with four signatures",v.report(1,...await measure(ctx,v,1,keys.slice(0,4),views)));
-    session.views=missing?null:views;
-    await jump(provider,start+33*day);
+  async ({views,missing,pattern,events})=>{
+    session.start=Number((await round.vault.entry(1)).start);
+    await jump(provider,session.start+firstDay[session.mode]*day);
+    if(!missing)await record(views,pattern,events);
+    session.missing=!!missing;
+    session.pattern=pattern;
+    session.interactions=events;
+  },
+  async ({correct,revised})=>{
+    const v=round.vault;
+    if(correct){
+      await tx("Creator requested a correction",v.connect(creator).requestCorrection(1,id("check coverage")));
+      await record(revised,session.pattern,session.interactions);
+      session.missing=false;
+    }
+    const {start,missing}=session;
+    // The demo files no bonded dispute. Flags alone never change a payout.
+    await jump(provider,start+43*day);
     await tx(missing?"No report · delivery preserved":"Performance finalized",v.connect(keeper).finish(1));
     await tx("Refund and fees credited",v.connect(keeper).close());
   },
