@@ -1,3 +1,4 @@
+import {sweep} from "../scripts/keeper.js";
 import {test,before,after,beforeEach} from "node:test";
 import assert from "node:assert/strict";
 import {ZeroAddress,ZeroHash,keccak256,id,concat} from "ethers";
@@ -506,4 +507,127 @@ test("late timeouts settle many entries in reverse order and conserve every micr
   assert.equal(await v.creditOf(creator.address),earned-cuts);
   assert.equal(await v.creditOf(sponsor.address),r.funding-earned-earned*600n/10000n);
   await backed(v);
+});
+
+test("keeper retries a blocked payout, processes bookings, cases and orders, and never double pays",async()=>{
+  const {v,start}=await reviewed();
+  await mine(court.connect(challenger).open(v.target,1,false,0,id("case")));
+  const pool=await openRound(ctx,{mode:2,pool:true,cap:0,delivery:0,maxWeight:1000,
+    tipAllocate:usd("0.10")},policy,keys);
+  await enroll(pool,creator);
+  const last=await enroll(pool,buyer,2);
+  await mine(usdc.approve(orders.target,usd(5)));
+  await mine(orders.post(pool.vault.target,1,ZeroAddress,usd(3)));
+  await mine(orders.post(pool.vault.target,2,ZeroAddress,usd(2)));
+  const idle=await openRound(ctx);
+  const {route}=intent(creator.address,idle.t);
+  await mine(usdc.connect(creator).approve(idle.vault.target,usd(2)));
+  await mine(idle.vault.connect(creator).book(route,1,idle.t.close,"0x","0x",[],empty,"0x"));
+  const pending=await sweep(ctx);
+  assert.deepEqual(pending.failed,[]);
+  assert.deepEqual(pending.actions.map(a=>a.method),["withdrawFor","withdrawFor"]);
+  assert.equal(await v.closed(),false);
+  assert.equal(await idle.vault.activeBookings(),1n);
+  await jump(provider,start+7*day);
+  const afterCase=await sweep(ctx);
+  assert.deepEqual(afterCase.failed,[]);
+  for (const method of ["settle","expireBooking","resolveDelivery","close"])
+    assert.ok(afterCase.actions.some(a=>a.method===method));
+  assert.equal(await court.outstanding(),0n);
+  assert.equal(await idle.vault.ledger(),0n);
+  await jump(provider,last+30*day);
+  await mine(pool.vault.report(1,...await measure(ctx,pool.vault,1,ops,500)));
+  await mine(usdc.blockAccount(creator.address,true));
+  await jump(provider,last+34*day);
+  const result=await sweep(ctx);
+  assert.equal(result.failed.length,1);
+  assert.equal(result.failed[0].arg,creator.address);
+  assert.equal(await orders.funded(),0n);
+  assert.equal(await orders.totalCredit(),0n);
+  assert.equal(await pool.vault.creditOf(creator.address),usd(200));
+  assert.equal(await pool.vault.allocated(),2n);
+  assert.equal(await pool.vault.closed(),true);
+  assert.equal(await v.closed(),true);
+  const before=await usdc.balanceOf(creator.address);
+  await mine(usdc.blockAccount(creator.address,false));
+  const retry=await sweep({...ctx,keeper:buyer});
+  assert.deepEqual(retry.failed,[]);
+  assert.deepEqual(retry.actions.map(a=>a.method),["withdrawFor"]);
+  assert.equal(await usdc.balanceOf(creator.address)-before,usd(200));
+  await jump(provider,last+70*day);
+  const final=await sweep(ctx);
+  assert.deepEqual(final.failed,[]);
+  assert.equal(final.actions.filter(a=>a.method==="expireDiscount").length,2);
+  assert.deepEqual((await sweep(ctx)).actions,[]);
+  for(const vault of [v,pool.vault,idle.vault]) {
+    await backed(vault);
+    assert.equal(await vault.ledger(),0n);
+  }
+});
+
+test("seeded cross-round accounting, including a 100,000-seat 10 million mock USDC budget",async()=>{
+  let seed=0x4b4c4950;
+  const rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n;};
+  await mine(usdc.mint(sponsor.address,usd(11000000)));
+  await mine(usdc.mint(buyer.address,usd(500000)));
+  const accounts=[sponsor,creator,buyer,keeper,dao];
+  const balances=()=>Promise.all(accounts.map(a=>usdc.balanceOf(a.address??a.target)));
+  const expected=await balances();
+  const rounds=[];
+  for (let i=0;i<8;i++) {
+    const seats=i===0?100000:3+rand(5);
+    const cap=i===0?usd(100):BigInt(1+rand(1000000000));
+    const budget=cap*BigInt(seats);
+    const matchBps=1+rand(2000), tipMeasure=BigInt(rand(50001));
+    const round=await openRound(ctx,{mode:1,seats,accountLimit:seats,budget,cap,delivery:0,
+      matchBps,tipDelivery:0,tipMeasure});
+    const {vault:v,t,funding}=round;
+    const count=1+rand(Math.min(seats,5));
+    await mine(usdc.connect(buyer).approve(v.target,usd(50000)));
+    let gross=0n;
+    for (let j=1;j<=count;j++) {
+      await mine(v.connect(creator).register(intent(creator.address,t,j),"0x","0x",[],empty,"0x"));
+      const support=BigInt(rand(4000000000));
+      if (support>0n) await mine(v.connect(buyer).support(j,support));
+      const raw=support*BigInt(matchBps)/10000n;
+      gross+=raw<cap?raw:cap;
+      expected[0]+=support;
+      expected[2]-=support;
+      await backed(v);
+    }
+    const tips=BigInt(count)*tipMeasure;
+    const fee=gross*600n/10000n;
+    expected[0]-=gross+tips+fee;
+    expected[1]+=gross;
+    expected[3]+=tips;
+    expected[4]+=fee;
+    assert.equal(await v.ledger(),funding);
+    rounds.push({v,gross,count});
+  }
+  await jump(provider,(await now(provider))+31*day);
+  // An unrelated account settles a random subset first. A restarted keeper
+  // has to discover partial progress, including credit owed to that account.
+  for (const {v,count} of rounds) for(let j=count;j>0;j--) {
+    if (rand(3)!==0) continue;
+    await mine(v.connect(creator).finish(j));
+    const tip=(await v.terms()).tipMeasure;
+    expected[1]+=tip;
+    expected[3]-=tip;
+    await backed(v);
+  }
+  const pass=await sweep(ctx);
+  assert.deepEqual(pass.failed,[]);
+  for(const {v,gross} of rounds) {
+    assert.equal(await v.earned(),gross);
+    assert.equal(await v.closed(),true);
+    assert.equal(await v.ledger(),gross*200n/10000n);
+    await backed(v);
+  }
+  await jump(provider,(await now(provider))+31*day);
+  assert.deepEqual((await sweep(ctx)).failed,[]);
+  for (const {v} of rounds) {
+    assert.equal(await v.ledger(),0n);
+    await backed(v);
+  }
+  assert.deepEqual(await balances(),expected);
 });

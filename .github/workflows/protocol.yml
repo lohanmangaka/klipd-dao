@@ -20,5 +20,19 @@ jobs:
       - run: npm ci --ignore-scripts --no-fund
       - run: npm test
       - run: node scripts/demo.js
+      - name: Exercise a persistent local deployment
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./node_modules/.bin/hardhat node --network hardhat --hostname 127.0.0.1 > "$RUNNER_TEMP/node.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          curl -fsS --retry 12 --retry-delay 2 --retry-connrefused --max-time 5 \
+            -H 'Content-Type: application/json' \
+            --data '{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}' \
+            http://127.0.0.1:8545 | grep -q '0x7a69'
+          node scripts/deploy-local.js
+          node scripts/exercise.js
+          npm run sweep
       - run: python3 Klipd_Accounting_Checks.py
       - run: npm audit --audit-level=high

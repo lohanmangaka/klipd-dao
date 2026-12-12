@@ -14,6 +14,7 @@
     "node": "hardhat node --network hardhat --hostname 127.0.0.1",
     "local": "npm run compile && node scripts/deploy-local.js",
     "exercise": "node scripts/exercise.js",
+    "sweep": "node scripts/sweep-local.js",
     "lab": "npm run compile && node scripts/lab.js"
   },
   "dependencies": {

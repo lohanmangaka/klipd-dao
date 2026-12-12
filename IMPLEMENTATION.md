@@ -31,6 +31,14 @@ For integration work start `npm run node` in one terminal. In a second terminal 
 
 The local deployment writes addresses and bytecode hashes into ignored `deployments/local.json`. Exercise redeems a co-signed receipt, attributes USDC support to another clip, settles both rounds, burns the discount, withdraws balances and executes a grant. It advances the entire local chain clock. For a clean run restart the node and redeploy. The lab and the persistent node have independent state.
 
+### Run a permissionless settlement pass
+
+On the persistent local node, run `npm run sweep` after deployment whenever work is due. This command scans the local factory, court and proof order logs in 1,000-block pages. It checks live contract state before submitting transactions. It releases expired bookings, settles cases and proof orders, resolves deliveries, finishes entries, allocates pools, closes rounds, expires unused rebates and withdraws credits to the recorded beneficiaries. It never supplies observations, chooses winners, redeems sponsor discounts or advances time.
+
+A reverted withdrawal appears in the failure table and sets a nonzero exit status. Other jobs continue. Run the same command again after the problem clears. Restarting reads the current onchain state, so another keeper can take over. A provider failure interrupts the pass. Avoid running a sweep during `npm run exercise` because that script expects to make the same calls itself.
+
+The runner uses an unlocked simulated account and checks chain ID, Hardhat client identity, deployment bytecode hashes and contract relationships. It is for integration tests only. Each pass reads history again and scans entries in unclosed rounds. Public infrastructure needs a persistent index with reorg recovery, an independent signer, bounded gas budgets, redundant clients and alerts for missed work.
+
 ## Build and test
 
 The compiler script runs pinned solc 0.8.39 through standard JSON with IR, optimizer runs 200 and Cancun opcodes. It checks both code size limits and outputs `build/contracts.json` and `build/standard-input.json`. Tests use the Hardhat EDR network and ethers with independently encoded EIP-712 wallet signatures. On a low-memory ARM64 device the default solc-js build can be slow. The optional environment variable `KLIPD_SOLC` accepts the path to the official Linux ARM64 native solc 0.8.39 after a SHA-256 check. No compiler download is needed when using installed solc-js.
@@ -44,6 +52,8 @@ npm audit
 ```
 
 The single-test files can be run against a completed build with `node --test test/protocol.test.js` or `node --test test/plan.test.js`. Recompile after any contract change. The Python model independently checks integer formulas. It does not execute Solidity. Continuous integration uses the JavaScript compiler, a fresh install and a read-only repository token.
+
+The Solidity tests include a blocked creator payment across three simultaneous rounds. They check an expired booking, a disputed delivery, missing evidence, a weighted pool, proof bounties and a restart by another keeper. A separate seeded scenario tracks balances across eight campaigns and varies matching rates, support, caps, tips and prior settlement. One vault reserves 100,000 places with a budget of 10 million mock USDC. Only a sample of places is occupied. This checks arithmetic at the configured limits. Throughput at full occupancy still needs load testing.
 
 ## Contract map
 
